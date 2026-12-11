@@ -179,6 +179,8 @@ export const NOTABLE_PROJECTS = [
       "AI-assisted circuit testing tool that combines circuit topology, 3-valued logic, and simulator feedback to guide automated test generation. The project explores how neural models can reduce repeated backtracking in ATPG-style workflows while preserving circuit-level consistency.",
     tags: ["Python", "PyTorch", "Circuit Testing", "ATPG", "DFT", "AI Tools", "Research"],
     href: "https://github.com/chinthana-w/s-imply",
+    // Same repository as the resume entry "Topology-Aware Circuit Testing" (Jester-2-6/s-imply redirects here).
+    period: "2025 – Aug 2026",
     featured: true,
     image: "",
   },

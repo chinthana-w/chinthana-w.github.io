@@ -71,6 +71,9 @@ export default function NotableProjects() {
                 </span>
               </div>
 
+              {"period" in project && project.period ? (
+                <p className="text-xs font-mono text-[#0066cc] mb-2">{project.period}</p>
+              ) : null}
               <h3 className="text-xl font-bold text-[#1d1d1f] mb-3 group-hover:text-[#0066cc] transition-colors duration-200">
                 {project.title}
               </h3>
