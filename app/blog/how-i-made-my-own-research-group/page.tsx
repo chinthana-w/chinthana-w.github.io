@@ -5,15 +5,25 @@ import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 
 export const metadata: Metadata = {
-  title: "How I Made My Own Research Group: A Multi-Agent Experiment",
+  title: {
+    absolute: "How I Made My Own Research Group | Chinthana Wimalasuriya",
+  },
   description:
     "A coordinator-first multi-agent orchestration workflow using LangGraph, Codex, Claude, and Gemini for ATPG-heavy research tasks.",
+  alternates: { canonical: "/blog/how-i-made-my-own-research-group/" },
+  openGraph: {
+    url: "/blog/how-i-made-my-own-research-group/",
+    title: "How I Made My Own Research Group | Chinthana Wimalasuriya",
+    description:
+      "A coordinator-first multi-agent orchestration workflow using LangGraph, Codex, Claude, and Gemini for ATPG-heavy research tasks.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Chinthana Wimalasuriya" }],
+  },
 };
 
 function WorkflowDiagram() {
   const nodeClass =
     "rounded-xl border border-[#d2d2d7] bg-white px-4 py-3 text-sm font-medium text-[#1d1d1f] text-center";
-  const arrowClass = "text-[#0071e3] text-lg leading-none";
+  const arrowClass = "text-[#0066cc] text-lg leading-none";
 
   return (
     <div className="rounded-2xl border border-[#d2d2d7] bg-[#f8f8fc] p-6 my-10">
@@ -50,9 +60,9 @@ export default function MultiAgentExperimentPostPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-28 pb-20 px-6">
+      <main id="content" className="pt-28 pb-20 px-6">
         <article className="max-w-4xl mx-auto">
-          <p className="text-xs font-mono text-[#0071e3] uppercase tracking-widest mb-4">
+          <p className="text-xs font-mono text-[#0066cc] uppercase tracking-widest mb-4">
             May 2026 · Blog
           </p>
           <h1 className="text-4xl md:text-5xl font-bold text-[#1d1d1f] mb-6">
@@ -76,7 +86,7 @@ export default function MultiAgentExperimentPostPage() {
               Each task becomes a packet. That packet names the owner, task type, files in scope, validation plan, and artifacts expected at completion. The task classifier is keyword-driven, which sounds simple because it is simple. That is the point. The system is meant to route work reliably, not hold philosophical debates about whether a change is more model than benchmark at 2 a.m.
             </p>
             <p>
-              The runner builds the persistent side of the system. Every run gets its own directory under <code className="font-mono text-[#0071e3]">runs/orchestration/</code>, with a state file, agent prompt, event logs, and artifacts for later review. The workflow memory is boring in the best way: durable, inspectable, and easy to grep when something misbehaves.
+              The runner builds the persistent side of the system. Every run gets its own directory under <code className="font-mono text-[#0066cc]">runs/orchestration/</code>, with a state file, agent prompt, event logs, and artifacts for later review. The workflow memory is boring in the best way: durable, inspectable, and easy to grep when something misbehaves.
             </p>
 
             <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">The Art of Competition</h2>
@@ -95,7 +105,8 @@ export default function MultiAgentExperimentPostPage() {
                 alt="Terminal monitor showing coordinated progress across multiple orchestration agents."
                 width={1919}
                 height={1079}
-                className="w-full rounded-xl border border-[#d2d2d7]"
+                sizes="(max-width: 896px) 100vw, 896px"
+                className="w-full h-auto rounded-xl border border-[#d2d2d7]"
               />
               <figcaption className="text-sm text-[#6e6e73] mt-3 px-1">
                 A showcase of how the system works with multiple agents in tandem.
@@ -141,10 +152,10 @@ export default function MultiAgentExperimentPostPage() {
           </div>
 
           <div className="mt-12 pt-8 border-t border-[#d2d2d7] flex flex-wrap gap-4">
-            <Link href="/blog" className="text-[#0071e3] font-semibold hover:underline">
+            <Link href="/blog" className="text-[#0066cc] font-semibold underline">
               ← Back to blog index
             </Link>
-            <Link href="/" className="text-[#0071e3] font-semibold hover:underline">
+            <Link href="/" className="text-[#0066cc] font-semibold underline">
               Back to homepage
             </Link>
           </div>

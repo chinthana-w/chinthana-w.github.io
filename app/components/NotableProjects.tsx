@@ -28,7 +28,7 @@ export default function NotableProjects() {
     <section id="notable-projects" className="py-24 px-6 bg-[#fafafa]">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold text-[#1d1d1f] mb-2">
-          <span className="text-[#0071e3] font-mono text-xl mr-3">04.</span>
+          <span className="text-[#0066cc] font-mono text-xl mr-3">05.</span>
           Notable Projects
         </h2>
         <div className="w-56 h-0.5 bg-[#d2d2d7] mb-12" />
@@ -41,10 +41,10 @@ export default function NotableProjects() {
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative bg-[#f0f7ff] border border-[#c5dff8] rounded-2xl overflow-hidden flex flex-col hover:border-[#0071e3]/50 transition-all duration-300 hover:shadow-[0_8px_32px_rgba(0,0,0,0.10)]"
+              className="group relative bg-[#f0f7ff] border border-[#c5dff8] rounded-2xl overflow-hidden flex flex-col hover:border-[#0066cc]/50 transition-all duration-300 hover:shadow-[0_8px_32px_rgba(0,0,0,0.10)]"
             >
               {/* Accent bar — always visible, sits on top of image if present */}
-              <div className="absolute top-0 left-0 right-0 h-1 z-10 rounded-t-2xl bg-gradient-to-r from-[#0071e3] to-[#5e5ce6] opacity-70 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute top-0 left-0 right-0 h-1 z-10 rounded-t-2xl bg-gradient-to-r from-[#0066cc] to-[#5e5ce6] opacity-70 group-hover:opacity-100 transition-opacity duration-300" />
 
               {/* Project screenshot */}
               {project.image ? (
@@ -63,15 +63,18 @@ export default function NotableProjects() {
               <div className="p-8 flex flex-col flex-1">
 
               <div className="flex items-start justify-between mb-4">
-                <span className="text-xs font-mono text-[#0071e3] uppercase tracking-widest bg-[#0071e3]/8 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-mono text-[#0066cc] uppercase tracking-widest bg-[#0066cc]/8 px-2.5 py-1 rounded-full">
                   Featured
                 </span>
-                <span className="text-[#6e6e73] group-hover:text-[#0071e3] transition-colors duration-200">
+                <span className="text-[#6e6e73] group-hover:text-[#0066cc] transition-colors duration-200">
                   <ExternalLinkIcon />
                 </span>
               </div>
 
-              <h3 className="text-xl font-bold text-[#1d1d1f] mb-3 group-hover:text-[#0071e3] transition-colors duration-200">
+              {"period" in project && project.period ? (
+                <p className="text-xs font-mono text-[#0066cc] mb-2">{project.period}</p>
+              ) : null}
+              <h3 className="text-xl font-bold text-[#1d1d1f] mb-3 group-hover:text-[#0066cc] transition-colors duration-200">
                 {project.title}
               </h3>
 
@@ -83,7 +86,7 @@ export default function NotableProjects() {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-xs font-mono text-[#0071e3] bg-[#0071e3]/8 px-2.5 py-1 rounded-md"
+                    className="text-xs font-mono text-[#0066cc] bg-[#0066cc]/8 px-2.5 py-1 rounded-md"
                   >
                     {tag}
                   </span>
@@ -102,7 +105,7 @@ export default function NotableProjects() {
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group bg-[#f8f8fc] border border-[#ddddf5] rounded-xl overflow-hidden flex flex-col hover:border-[#0071e3]/40 transition-all duration-300 hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
+              className="group bg-[#f8f8fc] border border-[#ddddf5] rounded-xl overflow-hidden flex flex-col hover:border-[#0066cc]/40 transition-all duration-300 hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)]"
             >
               {/* Project screenshot */}
               {project.image ? (
@@ -121,7 +124,7 @@ export default function NotableProjects() {
               <div className="p-6 flex flex-col flex-1">
               <div className="flex items-start justify-between mb-3">
                 <svg
-                  className="w-8 h-8 text-[#0071e3]/40 group-hover:text-[#0071e3]/70 transition-colors duration-200"
+                  className="w-8 h-8 text-[#0066cc]/40 group-hover:text-[#0066cc]/70 transition-colors duration-200"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -134,12 +137,12 @@ export default function NotableProjects() {
                     d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"
                   />
                 </svg>
-                <span className="text-[#86868b] group-hover:text-[#0071e3] transition-colors duration-200">
+                <span className="text-[#86868b] group-hover:text-[#0066cc] transition-colors duration-200">
                   <ExternalLinkIcon />
                 </span>
               </div>
 
-              <h3 className="text-sm font-bold text-[#1d1d1f] mb-2 group-hover:text-[#0071e3] transition-colors duration-200">
+              <h3 className="text-sm font-bold text-[#1d1d1f] mb-2 group-hover:text-[#0066cc] transition-colors duration-200">
                 {project.title}
               </h3>
 

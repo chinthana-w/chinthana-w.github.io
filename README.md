@@ -47,3 +47,16 @@ To enable GitHub Pages on your fork:
 
 Update `app/lib/constants.ts` to customize your name, skills, social links, and GitHub username.
 
+## Updating “What I’m Following”
+
+The home-page section is rendered from [`data/trends.json`](data/trends.json). A monthly refresh should only need that file.
+
+- `lastUpdated` is the visible “Last updated” line. Write it as `Month YYYY`, for example `December 2026`.
+- `items` is the list of topics, usually four to six. Each item has:
+  - `title` — a short heading
+  - `body` — one or two sentences on why the topic is interesting
+  - `sourceLabel` — optional visible credit, such as `Synopsys, 1 December 2026`
+  - `sourceUrl` — optional link. Leave it off if there is no source.
+- Describe topics he is reading or exploring. Do not describe them as skills, job duties, or shipped projects.
+- Use a real source that still loads. If a sentence is not supported by that source, leave it out.
+

@@ -52,18 +52,18 @@ function TimelineCard({
   align: "left" | "right";
 }) {
   const isWork = item.type === "work";
-  const accentText = isWork ? "text-[#0071e3]" : "text-[#5e5ce6]";
-  const accentBorder = isWork ? "border-[#0071e3]/40" : "border-[#5e5ce6]/40";
-  const accentBg = isWork ? "bg-[#0071e3]/8" : "bg-[#5e5ce6]/8";
+  const accentText = isWork ? "text-[#0066cc]" : "text-[#5e5ce6]";
+  const accentBorder = isWork ? "border-[#0066cc]/40" : "border-[#5e5ce6]/40";
+  const accentBg = isWork ? "bg-[#0066cc]/8" : "bg-[#5e5ce6]/8";
   const cardBg = isWork ? "bg-[#f0f7ff]" : "bg-[#f5f4ff]";
   const accentGlow = isWork
     ? "hover:shadow-[0_4px_24px_rgba(0,113,227,0.12)]"
     : "hover:shadow-[0_4px_24px_rgba(94,92,230,0.12)]";
-  const bulletColor = isWork ? "text-[#0071e3]" : "text-[#5e5ce6]";
+  const bulletColor = isWork ? "text-[#0066cc]" : "text-[#5e5ce6]";
 
   return (
     <div
-      className={`group ${cardBg} border rounded-xl p-5 transition-all duration-300 hover:border-opacity-100 shadow-sm ${accentBorder} ${accentGlow} cursor-default`}
+      className={`${cardBg} border rounded-xl p-5 transition-all duration-300 hover:border-opacity-100 shadow-sm ${accentBorder} ${accentGlow} cursor-default`}
     >
       {/* Header — always visible */}
       <div className={`flex items-start gap-3 ${align === "right" ? "flex-row-reverse text-right" : ""}`}>
@@ -84,42 +84,32 @@ function TimelineCard({
         </span>
       </div>
 
-      {/* Chevron hint */}
-      <div
-        className={`flex mt-3 ${align === "right" ? "justify-start" : "justify-end"}`}
-      >
-        <svg
-          className={`w-4 h-4 ${accentText} opacity-40 group-hover:opacity-0 transition-opacity duration-300`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
-      </div>
-
-      {/* Highlights popup — expands on hover */}
-      <div className="overflow-hidden max-h-0 group-hover:max-h-[32rem] transition-all duration-500 ease-in-out">
-        <ul
-          className={`space-y-2 border-t border-[#e8e8ed] pt-4 mt-1 ${align === "right" ? "text-right" : "text-left"}`}
-        >
-          {item.highlights.map((point, j) => (
-            <li
-              key={j}
-              className={`flex items-start gap-2 text-xs text-[#1a1a1a] leading-relaxed ${align === "right" ? "flex-row-reverse" : ""}`}
+      <ul className="space-y-2 border-t border-[#e8e8ed] pt-4 mt-4 text-left">
+        {item.highlights.map((point, j) => (
+          <li
+            key={j}
+            className="flex items-start gap-2 text-xs text-[#1a1a1a] leading-relaxed"
+          >
+            <span className={`${bulletColor} mt-0.5 flex-shrink-0`}>▹</span>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+      {item.links && item.links.length > 0 ? (
+        <div className="mt-3 flex flex-wrap gap-3 justify-start">
+          {item.links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`text-xs font-mono ${accentText} underline`}
             >
-              <span className={`${bulletColor} mt-0.5 flex-shrink-0`}>▹</span>
-              <span>{point}</span>
-            </li>
+              {link.label}
+            </a>
           ))}
-        </ul>
-      </div>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -129,7 +119,7 @@ export default function Timeline() {
     <section id="experience" className="py-24 px-6 bg-white">
       <div className="max-w-5xl mx-auto">
         <h2 className="text-3xl font-bold text-[#1d1d1f] mb-2">
-          <span className="text-[#0071e3] font-mono text-xl mr-3">03.</span>
+          <span className="text-[#0066cc] font-mono text-xl mr-3">03.</span>
           Experience
         </h2>
         <div className="w-40 h-0.5 bg-[#d2d2d7] mb-6" />
@@ -137,31 +127,12 @@ export default function Timeline() {
         {/* Legend */}
         <div className="flex gap-6 mb-12">
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full border-2 border-[#0071e3] bg-white flex-shrink-0" />
+            <span className="w-3 h-3 rounded-full border-2 border-[#0066cc] bg-white flex-shrink-0" />
             <span className="text-[#3a3a3a] text-xs font-mono">Work</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full border-2 border-[#5e5ce6] bg-white flex-shrink-0" />
             <span className="text-[#3a3a3a] text-xs font-mono">Education</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <svg
-              className="w-3 h-3 text-[#3a3a3a]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"
-              />
-            </svg>
-            <span className="text-[#3a3a3a] text-xs font-mono">
-              Hover a card for details
-            </span>
           </div>
         </div>
 
@@ -172,7 +143,7 @@ export default function Timeline() {
           <div className="flex flex-col gap-10">
             {TIMELINE_ITEMS.map((item, i) => {
               const isWork = item.type === "work";
-                  const dotBorder = isWork ? "border-[#0071e3]" : "border-[#5e5ce6]";
+                  const dotBorder = isWork ? "border-[#0066cc]" : "border-[#5e5ce6]";
               const dotGlow = isWork
                 ? "shadow-[0_0_8px_rgba(0,113,227,0.4)]"
                 : "shadow-[0_0_8px_rgba(94,92,230,0.4)]";
@@ -197,7 +168,7 @@ export default function Timeline() {
                       {isCardLeft ? (
                         <TimelineCard item={item} align="right" />
                       ) : (
-                        <span className={`font-mono text-xs font-semibold ${isWork ? "text-[#0071e3]" : "text-[#5e5ce6]"}`}>
+                        <span className={`font-mono text-xs font-semibold ${isWork ? "text-[#0066cc]" : "text-[#5e5ce6]"}`}>
                           {item.period}
                         </span>
                       )}
@@ -210,7 +181,7 @@ export default function Timeline() {
                       {!isCardLeft ? (
                         <TimelineCard item={item} align="left" />
                       ) : (
-                        <span className={`font-mono text-xs font-semibold ${isWork ? "text-[#0071e3]" : "text-[#5e5ce6]"}`}>
+                        <span className={`font-mono text-xs font-semibold ${isWork ? "text-[#0066cc]" : "text-[#5e5ce6]"}`}>
                           {item.period}
                         </span>
                       )}

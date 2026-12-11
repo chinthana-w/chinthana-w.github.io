@@ -1,4 +1,4 @@
-import { SOCIAL_LINKS } from "@/app/lib/constants";
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/app/lib/constants";
 
 function GitHubIcon() {
   return (
@@ -44,7 +44,7 @@ export default function Contact() {
     <section id="contact" className="py-24 px-6 bg-white">
       <div className="max-w-3xl mx-auto text-center">
         <h2 className="text-3xl font-bold text-[#1d1d1f] mb-2">
-          <span className="text-[#0071e3] font-mono text-xl mr-3">08.</span>
+          <span className="text-[#0066cc] font-mono text-xl mr-3">09.</span>
           Get In Touch
         </h2>
         <div className="w-36 h-0.5 bg-[#d2d2d7] mx-auto mb-8" />
@@ -52,14 +52,14 @@ export default function Contact() {
         <p className="text-[#1a1a1a] text-lg leading-relaxed mb-10">
           Whether you have a project in mind, a question, or just want to say
           hi, my inbox is always open. You can also ask{" "}
-          <span className="text-[#0071e3] font-semibold">Sif</span>, my AI
+          <span className="text-[#0066cc] font-semibold">Sif</span>, my AI
           assistant (bottom right), for quick answers about my background and
           work. I&apos;ll do my best to get back to you!
         </p>
 
         <a
-          href={`mailto:chinthana.w@siu.edu`}
-          className="relative overflow-hidden inline-flex items-center justify-center px-10 py-4 rounded-full bg-[#0071e3] border border-[#0071e3] shadow-[0_4px_20px_rgba(0,113,227,0.25)] text-white font-semibold hover:bg-[#0064c8] transition-all duration-200 text-lg mb-12"
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="relative overflow-hidden inline-flex items-center justify-center px-10 py-4 rounded-full bg-[#0066cc] border border-[#0066cc] shadow-[0_4px_20px_rgba(0,113,227,0.25)] text-white font-semibold hover:bg-[#0057a8] transition-all duration-200 text-lg mb-12"
         >
           <span className="absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.08] to-transparent pointer-events-none" aria-hidden="true" />
           <span className="relative">Say Hello</span>
@@ -74,7 +74,7 @@ export default function Contact() {
                 href={link.href}
                 target={link.icon !== "email" ? "_blank" : undefined}
                 rel={link.icon !== "email" ? "noopener noreferrer" : undefined}
-                className="text-[#6e6e73] hover:text-[#0071e3] transition-colors duration-200"
+                className="text-[#6e6e73] hover:text-[#0066cc] transition-colors duration-200"
                 aria-label={link.label}
               >
                 {Icon && <Icon />}
@@ -89,7 +89,7 @@ export default function Contact() {
             href={`https://github.com/chinthana-w/chinthana-w.github.io`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#0071e3] hover:underline"
+            className="text-[#0066cc] underline"
           >
             GitHub
           </a>

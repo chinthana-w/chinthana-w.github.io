@@ -4,6 +4,7 @@ export const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
+  { href: "#following", label: "Following" },
   { href: "#projects", label: "Projects" },
   { href: "#blog", label: "Blog" },
   { href: "#contact", label: "Contact" },
@@ -11,33 +12,85 @@ export const NAV_LINKS = [
 
 export type TimelineItemType = "work" | "education";
 
+export interface TimelineLink {
+  label: string;
+  href: string;
+}
+
+export interface YearMonth {
+  year: number;
+  month: number;
+}
+
 export interface TimelineItem {
   type: TimelineItemType;
   period: string;
+  /** Inclusive start month for professional-experience math. Work entries only. */
+  start?: YearMonth;
+  /** Inclusive end month. "present" runs through the month the site is built. */
+  end?: YearMonth | "present";
   title: string;
   organization: string;
   location: string;
   highlights: string[];
+  links?: TimelineLink[];
 }
+
+export const CONTACT_EMAIL = "cwimalasuriya@gmail.com";
 
 export const TIMELINE_ITEMS: TimelineItem[] = [
   {
+    type: "work",
+    period: "Aug 2026 – Present",
+    start: { year: 2026, month: 8 },
+    end: "present",
+    title: "R&D Software Engineer",
+    organization: "Cadence Design Systems",
+    location: "Austin, TX",
+    highlights: [
+      "DFT/ATPG software on the Modus team.",
+    ],
+  },
+  {
     type: "education",
-    period: "2022 – Exp. Aug 2026",
-    title: "Masters in Electrical & Computer Engineering",
+    period: "2022 – Aug 2026",
+    title: "M.S. in Electrical & Computer Engineering",
     organization: "Southern Illinois University Carbondale",
     location: "Carbondale, IL",
     highlights: [
       "GPA: 4.0/4.0",
-      "Building a simulation-aware AI solver for circuit testing that combines circuit constraints, simulator feedback, and neural models to reduce repeated test-generation effort.",
+      "Research in VLSI test, ATPG, and simulation-aware AI for circuit testing.",
+      "Co-author, with Spyros Tragoudas, of “A Statistical Method for Attack-Agnostic Adversarial Attack Detection with Compressive Sensing Comparison” (arXiv:2510.02707, October 2025).",
+    ],
+    links: [
+      {
+        label: "arXiv:2510.02707",
+        href: "https://arxiv.org/abs/2510.02707",
+      },
+    ],
+  },
+  {
+    type: "work",
+    // Confirmed start is May 25, 2023. Displayed as May 2023.
+    period: "May 2023 – Aug 2026",
+    start: { year: 2023, month: 5 },
+    end: { year: 2026, month: 8 },
+    title: "Research Assistant",
+    organization: "Southern Illinois University Carbondale",
+    location: "Carbondale, IL",
+    highlights: [
+      "Research in VLSI test, ATPG, and simulation-aware AI for circuit testing.",
+      "Built a simulation-aware AI solver for circuit testing that combines circuit constraints, simulator feedback, and neural models to reduce repeated test-generation effort.",
       "Built LUTorch, a C++/CUDA PyTorch extension that approximates circuit behavior without keeping SPICE in the loop, exposing a Python API for fast experimentation and achieving ~95% agreement with circuit-level behavior.",
-      "Manage the department UNIX system lab, provision Synopsys/Cadence EDA tools, and support research users.",
-      "Set up and manage a containerized mini cluster using Docker, k3s, and TrueNAS for automated provisioning and redundancy.",
+      "Managed the department UNIX system lab, provisioned Synopsys/Cadence EDA tools, and supported research users.",
+      "Set up and managed a containerized mini cluster using Docker, k3s, and TrueNAS for automated provisioning and redundancy.",
     ],
   },
   {
     type: "work",
     period: "Mar 2020 – May 2023",
+    start: { year: 2020, month: 3 },
+    end: { year: 2023, month: 5 },
     title: "Logistics Engineering Team Lead & Senior Software Engineer",
     organization: "Cut+Dry",
     location: "San Jose, CA (Remote)",
@@ -64,6 +117,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   {
     type: "work",
     period: "Jul 2017 – Apr 2018",
+    start: { year: 2017, month: 7 },
+    end: { year: 2018, month: 4 },
     title: "Software Engineering Intern — ML Systems",
     organization: "Wave Computing",
     location: "Santa Clara, CA (Remote)",
@@ -76,10 +131,42 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
 ];
 
+function monthIndex(value: YearMonth): number {
+  return value.year * 12 + value.month - 1;
+}
+
+/** Whole years of work, overlapping months counted once, rounded down. */
+export function experienceYearsLabel(
+  items: TimelineItem[] = TIMELINE_ITEMS,
+  asOf: YearMonth = {
+    year: new Date().getUTCFullYear(),
+    month: new Date().getUTCMonth() + 1,
+  },
+): string {
+  const ranges: Array<[number, number]> = [];
+  for (const item of items) {
+    if (item.type !== "work" || !item.start) continue;
+    const end = !item.end || item.end === "present" ? asOf : item.end;
+    const startIndex = monthIndex(item.start);
+    const endIndex = monthIndex(end);
+    if (endIndex < startIndex) continue;
+    ranges.push([startIndex, endIndex]);
+  }
+  ranges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const merged: Array<[number, number]> = [];
+  for (const range of ranges) {
+    const last = merged[merged.length - 1];
+    if (!last || range[0] > last[1]) merged.push([range[0], range[1]]);
+    else last[1] = Math.max(last[1], range[1]);
+  }
+  const months = merged.reduce((total, [start, end]) => total + (end - start + 1), 0);
+  return `${Math.floor(months / 12)}+ years experience`;
+}
+
 export const SKILLS = [
   { category: "Languages", items: ["Python", "C/C++", "TypeScript", "JavaScript", "SQL", "Verilog", "Assembly", "PHP", "Rust", "Java", "TCL"] },
   { category: "Software & Product", items: ["React", "React Native", "Next.js", "Node.js", "REST APIs", "GraphQL", "HTML/CSS", "SPAs"] },
-  { category: "Systems, ASIC & EDA", items: ["Linux systems", "Verilog", "FPGA", "bare-metal C", "protocol design", "Synopsys/Cadence tools", "DFT concepts", "ATPG concepts", "simulator/debug tooling"] },
+  { category: "Systems, ASIC & EDA", items: ["Linux systems", "Verilog", "FPGA", "bare-metal C", "protocol design", "Synopsys/Cadence tools", "DFT", "ATPG", "simulator/debug tooling"] },
   { category: "Backend, Cloud & Infrastructure", items: ["AWS", "Docker", "Redis", "Kafka", "CI/CD", "k3s", "TrueNAS", "CMake", "Git"] },
   { category: "AI & ML Tooling", items: ["PyTorch", "CUDA", "C++/Python bindings", "RAG", "LangChain", "LLM-assisted coding", "tool-using AI workflows", "numerical debugging"] },
   { category: "Engineering Practice", items: ["End-to-end ownership", "production debugging", "code reviews", "automated testing", "release validation", "technical documentation", "root-cause analysis", "cross-functional execution"] },
@@ -92,6 +179,8 @@ export const NOTABLE_PROJECTS = [
       "AI-assisted circuit testing tool that combines circuit topology, 3-valued logic, and simulator feedback to guide automated test generation. The project explores how neural models can reduce repeated backtracking in ATPG-style workflows while preserving circuit-level consistency.",
     tags: ["Python", "PyTorch", "Circuit Testing", "ATPG", "DFT", "AI Tools", "Research"],
     href: "https://github.com/chinthana-w/s-imply",
+    // Same repository as the resume entry "Topology-Aware Circuit Testing" (Jester-2-6/s-imply redirects here).
+    period: "2025 – Aug 2026",
     featured: true,
     image: "",
   },
@@ -144,6 +233,6 @@ export const NOTABLE_PROJECTS = [
 
 export const SOCIAL_LINKS = [
   { label: "GitHub", href: `https://github.com/${GITHUB_USERNAME}`, icon: "github" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/chinthanaw", icon: "linkedin" },
-  { label: "Email", href: "mailto:chinthana.w@siu.edu", icon: "email" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/chinthanaw/", icon: "linkedin" },
+  { label: "Email", href: `mailto:${CONTACT_EMAIL}`, icon: "email" },
 ];

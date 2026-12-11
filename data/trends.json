@@ -1,0 +1,35 @@
+{
+  "lastUpdated": "December 2026",
+  "items": [
+    {
+      "title": "AI-assisted design, checked by EDA tools",
+      "body": "General-purpose models can draft RTL, but a change still has to meet function, timing, and power. Synopsys has been writing about post-training models for engineering tasks and then using verification tools as the check on whether a result actually works. The part worth following is that loop, not the model by itself.",
+      "sourceLabel": "Synopsys, 1 December 2026",
+      "sourceUrl": "https://www.synopsys.com/blogs/chip-design/making-ai-smarter-at-engineering.html"
+    },
+    {
+      "title": "Open RISC-V cores approaching a Linux baseline",
+      "body": "An open core is only useful to systems software if operating systems can target it. In December 2026 the Barcelona Supercomputing Center presented Sargantana 4.0, an open RISC-V design it describes as one feature short of RVA23, the profile meant to run modern operating systems such as Linux.",
+      "sourceLabel": "Science|Business, 3 December 2026",
+      "sourceUrl": "https://sciencebusiness.net/network-updates/bsc-launches-sargantana-40-latest-evolution-spains-first-open-source-chips"
+    },
+    {
+      "title": "Rust in the kernel, still arriving as infrastructure",
+      "body": "New silicon needs drivers that can live in mainline. Rust support in the kernel is still landing as bindings rather than as a finished replacement for C. A 9 December 2026 series proposes ownership types for objects that come from the C side, which is the kind of glue in-kernel drivers need.",
+      "sourceLabel": "LWN.net, 9 December 2026",
+      "sourceUrl": "https://lwn.net/Articles/1112690/"
+    },
+    {
+      "title": "Inference efficiency as a kernel problem",
+      "body": "A lot of recent ML-systems work is memory placement and kernel fusion, not a new model architecture. Modal's December notes on NVIDIA Rubin describe keeping weights on the memory local to the die that uses them, because the default allocator can send much of the traffic across the slower link between dies.",
+      "sourceLabel": "Modal, 8 December 2026",
+      "sourceUrl": "https://modal.com/blog/reprogramming-rubin"
+    },
+    {
+      "title": "Test and debug for chiplets, not just single dies",
+      "body": "Once a design is a stack of chiplets, test has to cover the die before it is bonded and the links afterward. The 2026 VLSI Test Symposium treated that as a current problem, including a keynote on UCIe and a debug-and-test architecture that has to work across the package.",
+      "sourceLabel": "IEEE VLSI Test Symposium 2026",
+      "sourceUrl": "https://www.tttc-vts.org/public_html/new/2026/keynotes/index.html"
+    }
+  ]
+}

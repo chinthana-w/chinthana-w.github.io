@@ -12,18 +12,21 @@ export default function Footer() {
             href={`https://github.com/${GITHUB_USERNAME}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#0071e3] hover:underline"
+            className="text-[#0066cc] underline"
           >
             {GITHUB_USERNAME}
           </a>
         </p>
         <p className="text-[#6e6e73] text-sm font-mono">
-          © {year} · Built with{" "}
+          <a href="/resume.pdf" className="text-[#0066cc] underline">
+            Resume (PDF)
+          </a>
+          {" · "}© {year} · Built with{" "}
           <a
             href="https://nextjs.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#0071e3] hover:underline"
+            className="text-[#0066cc] underline"
           >
             Next.js
           </a>{" "}
@@ -32,7 +35,7 @@ export default function Footer() {
             href="https://tailwindcss.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#0071e3] hover:underline"
+            className="text-[#0066cc] underline"
           >
             Tailwind CSS
           </a>
