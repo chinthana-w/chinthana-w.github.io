@@ -164,11 +164,11 @@ export function experienceYearsLabel(
 }
 
 export const SKILLS = [
-  { category: "Languages", items: ["Python", "C/C++", "TypeScript", "JavaScript", "SQL", "Verilog", "Assembly", "PHP", "Rust", "Java", "TCL"] },
-  { category: "Software & Product", items: ["React", "React Native", "Next.js", "Node.js", "REST APIs", "GraphQL", "HTML/CSS", "SPAs"] },
-  { category: "Systems, ASIC & EDA", items: ["Linux systems", "Verilog", "FPGA", "bare-metal C", "protocol design", "Synopsys/Cadence tools", "DFT", "ATPG", "simulator/debug tooling"] },
+  { category: "Languages", items: ["Python", "C/C++", "TypeScript", "JavaScript", "SQL", "Verilog", "Assembly", "PHP", "Rust", "Java", "TCL", "OpenMP", "LaTeX"] },
+  { category: "Software & Product", items: ["React", "React Native", "Next.js", "Node.js", "REST APIs", "GraphQL", "HTML/CSS", "SPAs", "Jest"] },
+  { category: "Systems, ASIC & EDA", items: ["Linux systems", "Verilog", "FPGA", "bare-metal C", "protocol design", "Synopsys/Cadence tools", "DFT", "ATPG", "Fault Simulation", "Fault Diagnosis", "SPICE/ngspice", "simulator/debug tooling"] },
   { category: "Backend, Cloud & Infrastructure", items: ["AWS", "Docker", "Redis", "Kafka", "CI/CD", "k3s", "TrueNAS", "CMake", "Git"] },
-  { category: "AI & ML Tooling", items: ["PyTorch", "CUDA", "C++/Python bindings", "RAG", "LangChain", "LLM-assisted coding", "tool-using AI workflows", "numerical debugging"] },
+  { category: "AI & ML Tooling", items: ["PyTorch", "CUDA", "C++/Python bindings", "RAG", "LangChain", "LLM-assisted coding", "tool-using AI workflows", "numerical debugging", "Transformers", "Reinforcement Learning", "Adversarial ML"] },
   { category: "Engineering Practice", items: ["End-to-end ownership", "production debugging", "code reviews", "automated testing", "release validation", "technical documentation", "root-cause analysis", "cross-functional execution"] },
 ];
 
