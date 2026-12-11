@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="pb-28 md:pb-0">
+      <main className="pb-28 lg:pb-0">
         <Hero />
         <About />
         <Skills />

@@ -102,7 +102,7 @@ export default function Navbar() {
   return (
     <>
       {/* ── Desktop: fixed top nav — transparent bar, one big pill in center ── */}
-      <nav className="fixed top-0 left-0 right-0 z-50 hidden md:flex items-center justify-between px-8 py-5">
+      <nav className="fixed top-0 left-0 right-0 z-50 hidden lg:flex items-center justify-between px-8 py-5">
         {/* Logo pill */}
         <a
           href={logoHref}
@@ -151,7 +151,7 @@ export default function Navbar() {
       </nav>
 
       {/* ── Mobile: fixed bottom nav — one big pill, active inner pill ── */}
-      <nav className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 md:hidden">
+      <nav className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 lg:hidden">
         <div className="relative flex items-center px-1.5 py-1.5 rounded-full bg-white/30 backdrop-blur-2xl border border-white/35 shadow-[0_8px_32px_rgba(0,0,0,0.10),inset_0_1px_0_rgba(255,255,255,0.65)]">
           <span className="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none" aria-hidden="true" />
           {NAV_LINKS.map((link) => {
