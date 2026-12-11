@@ -8,7 +8,7 @@ export default function BlogSection() {
     <section id="blog" className="py-24 px-6 bg-white">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold text-[#1d1d1f] mb-2">
-          <span className="text-[#0071e3] font-mono text-xl mr-3">06.</span>
+          <span className="text-[#0071e3] font-mono text-xl mr-3">07.</span>
           Blog
         </h2>
         <div className="w-24 h-0.5 bg-[#d2d2d7] mb-4" />

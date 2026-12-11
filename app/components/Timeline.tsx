@@ -63,7 +63,7 @@ function TimelineCard({
 
   return (
     <div
-      className={`group ${cardBg} border rounded-xl p-5 transition-all duration-300 hover:border-opacity-100 shadow-sm ${accentBorder} ${accentGlow} cursor-default`}
+      className={`${cardBg} border rounded-xl p-5 transition-all duration-300 hover:border-opacity-100 shadow-sm ${accentBorder} ${accentGlow} cursor-default`}
     >
       {/* Header — always visible */}
       <div className={`flex items-start gap-3 ${align === "right" ? "flex-row-reverse text-right" : ""}`}>
@@ -84,42 +84,32 @@ function TimelineCard({
         </span>
       </div>
 
-      {/* Chevron hint */}
-      <div
-        className={`flex mt-3 ${align === "right" ? "justify-start" : "justify-end"}`}
-      >
-        <svg
-          className={`w-4 h-4 ${accentText} opacity-40 group-hover:opacity-0 transition-opacity duration-300`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 9l-7 7-7-7"
-          />
-        </svg>
-      </div>
-
-      {/* Highlights popup — expands on hover */}
-      <div className="overflow-hidden max-h-0 group-hover:max-h-[32rem] transition-all duration-500 ease-in-out">
-        <ul
-          className={`space-y-2 border-t border-[#e8e8ed] pt-4 mt-1 ${align === "right" ? "text-right" : "text-left"}`}
-        >
-          {item.highlights.map((point, j) => (
-            <li
-              key={j}
-              className={`flex items-start gap-2 text-xs text-[#1a1a1a] leading-relaxed ${align === "right" ? "flex-row-reverse" : ""}`}
+      <ul className="space-y-2 border-t border-[#e8e8ed] pt-4 mt-4 text-left">
+        {item.highlights.map((point, j) => (
+          <li
+            key={j}
+            className="flex items-start gap-2 text-xs text-[#1a1a1a] leading-relaxed"
+          >
+            <span className={`${bulletColor} mt-0.5 flex-shrink-0`}>▹</span>
+            <span>{point}</span>
+          </li>
+        ))}
+      </ul>
+      {item.links && item.links.length > 0 ? (
+        <div className="mt-3 flex flex-wrap gap-3 justify-start">
+          {item.links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`text-xs font-mono ${accentText} hover:underline`}
             >
-              <span className={`${bulletColor} mt-0.5 flex-shrink-0`}>▹</span>
-              <span>{point}</span>
-            </li>
+              {link.label}
+            </a>
           ))}
-        </ul>
-      </div>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -143,25 +133,6 @@ export default function Timeline() {
           <div className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full border-2 border-[#5e5ce6] bg-white flex-shrink-0" />
             <span className="text-[#3a3a3a] text-xs font-mono">Education</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <svg
-              className="w-3 h-3 text-[#3a3a3a]"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"
-              />
-            </svg>
-            <span className="text-[#3a3a3a] text-xs font-mono">
-              Hover a card for details
-            </span>
           </div>
         </div>
 

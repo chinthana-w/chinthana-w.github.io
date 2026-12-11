@@ -28,6 +28,12 @@ function NavIcon({ href, size = "w-4 h-4" }: { href: string; size?: string }) {
           <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
         </svg>
       );
+    case "#following":
+      return (
+        <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 3h12a1 1 0 011 1v17l-7-3.5L5 21V4a1 1 0 011-1z" />
+        </svg>
+      );
     case "#projects":
       return (
         <svg className={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -115,7 +121,7 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={resolveNavHref(link.href)}
-                className={`relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 select-none ${
+                className={`relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-300 select-none ${
                   isActive ? "text-[#1d1d1f]" : "text-[#555] hover:text-[#1d1d1f]"
                 }`}
               >
@@ -154,7 +160,8 @@ export default function Navbar() {
               <a
                 key={link.href}
                 href={resolveNavHref(link.href)}
-                className={`relative flex flex-col items-center gap-0.5 px-3 py-2 rounded-full font-semibold transition-all duration-300 select-none ${
+                aria-label={link.label}
+                className={`relative flex flex-col items-center gap-0.5 px-2.5 py-2 rounded-full font-semibold transition-all duration-300 select-none ${
                   isActive ? "text-[#1d1d1f]" : "text-[#555]"
                 }`}
               >
@@ -165,7 +172,7 @@ export default function Navbar() {
                   />
                 )}
                 <NavIcon href={link.href} size="w-[1.15rem] h-[1.15rem]" />
-                <span className="relative text-[10px] leading-none">{link.label}</span>
+                <span className="sr-only">{link.label}</span>
               </a>
             );
           })}

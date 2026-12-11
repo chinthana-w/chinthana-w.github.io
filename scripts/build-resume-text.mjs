@@ -7,7 +7,8 @@ import { fileURLToPath } from "url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 function parseResumeText(raw) {
-  return raw
+  const withoutComments = raw.replace(/(^|[^\\])%.*/g, "$1");
+  return withoutComments
     .replace(/\\documentclass[\s\S]*?\\begin\{document\}/, "")
     .replace(/\\end\{document\}/, "")
     .replace(/\\textbf\{([^}]*)\}/g, "$1")

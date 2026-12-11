@@ -2,19 +2,41 @@ import type { Metadata } from "next";
 import "./globals.css";
 import ChatWidget from "./components/ChatWidget";
 
+const siteTitle = "Chinthana Wimalasuriya | R&D Software Engineer";
+const siteDescription =
+  "R&D Software Engineer at Cadence Design Systems on the Modus DFT/ATPG team in Austin. M.S. in Electrical & Computer Engineering from Southern Illinois University Carbondale. Interested in systems software, embedded Linux, EDA, and ML systems.";
+
 export const metadata: Metadata = {
-  title: "Chinthana Wimalasuriya | Software & Systems Engineer",
-  description:
-    "Software and systems engineer focused on production software, ASIC/EDA-adjacent workflows, ML tooling, and AI-assisted engineering tools.",
+  metadataBase: new URL("https://chinthana-w.github.io"),
+  title: siteTitle,
+  description: siteDescription,
   keywords: [
-    "Chinthana Wimalasuriya","Software Engineer","Systems Engineer","ASIC","DFT","EDA","ATPG","Full-Stack Systems","AI-Assisted Engineering Tools","ML Tooling","React","TypeScript","Python","PyTorch","CUDA","Verilog","FPGA","AWS","Synopsys","Cadence"
+    "Chinthana Wimalasuriya",
+    "R&D Software Engineer",
+    "Cadence Design Systems",
+    "Modus",
+    "DFT",
+    "ATPG",
+    "EDA",
+    "Systems Engineer",
+    "Embedded Linux",
+    "ML Systems",
+    "Southern Illinois University",
+    "University of Moratuwa",
   ],
   authors: [{ name: "Chinthana Wimalasuriya" }],
   openGraph: {
-    title: "Chinthana Wimalasuriya | Software & Systems Engineer",
-    description: "Software and systems engineer building production software, ML tooling, ASIC/EDA-adjacent workflows, and AI-assisted engineering tools.",
+    title: siteTitle,
+    description: siteDescription,
     type: "website",
     url: "https://chinthana-w.github.io",
+    siteName: "Chinthana Wimalasuriya",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+    title: siteTitle,
+    description: siteDescription,
   },
 };
 
@@ -24,13 +46,32 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     "@type": "Person",
     name: "Chinthana Wimalasuriya",
     url: "https://chinthana-w.github.io",
-    jobTitle: "Software & Systems Engineer",
-    description: "Software and systems engineer with experience in production software, ML tooling, ASIC/EDA-adjacent workflows, and AI-assisted engineering tools.",
-    affiliation: {
-      "@type": "CollegeOrUniversity",
-      name: "Southern Illinois University Carbondale",
+    jobTitle: "R&D Software Engineer",
+    description: "R&D Software Engineer at Cadence Design Systems, working on DFT/ATPG software on the Modus team. M.S. in Electrical and Computer Engineering from Southern Illinois University Carbondale.",
+    worksFor: {
+      "@type": "Organization",
+      name: "Cadence Design Systems",
     },
-    knowsAbout: ["Software Engineering","Systems Engineering","ASIC/EDA Workflows","DFT Concepts","ATPG","Full-Stack Systems","ML Tooling","AI-Assisted Engineering Tools","React","TypeScript","Python","PyTorch","CUDA","Verilog","FPGA","AWS"]
+    workLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Austin",
+        addressRegion: "TX",
+        addressCountry: "US",
+      },
+    },
+    alumniOf: [
+      {
+        "@type": "CollegeOrUniversity",
+        name: "Southern Illinois University Carbondale",
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        name: "University of Moratuwa",
+      },
+    ],
+    knowsAbout: ["Software Engineering","Systems Engineering","DFT","ATPG","EDA","VLSI Test","ML Tooling","React","TypeScript","Python","PyTorch","CUDA","Verilog","FPGA","AWS"]
   };
 
   return (

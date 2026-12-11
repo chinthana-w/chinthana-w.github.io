@@ -14,13 +14,28 @@ export default function About() {
         <div className="grid md:grid-cols-3 gap-12 items-start">
           <div className="md:col-span-2 space-y-4 text-[#1a1a1a] leading-relaxed">
             <p>
-              I&apos;m a software engineer who works well at the boundary between product software, systems tooling, and hardware-aware engineering workflows. I like owning practical problems end to end: understanding the workflow, building the software, testing the release, and debugging what breaks.
+              I&apos;m an R&amp;D software engineer on the Modus team at Cadence Design Systems, working on DFT/ATPG software. I like owning practical problems end to end: understanding the workflow, building the software, testing the release, and debugging what breaks.
             </p>
             <p>
-              My professional background includes production full-stack work at Cut+Dry across React, React Native, TypeScript, GraphQL, and cloud-backed logistics workflows. My research and project work extends into ML systems, CUDA/PyTorch tooling, FPGA-based systems, circuit testing, and EDA tool infrastructure.
+              Before Cadence, I did production full-stack and backend work at Cut+Dry across React, React Native, TypeScript, GraphQL, and AWS, and earlier compiler and simulator work at Wave Computing. Project work alongside that includes ML systems, CUDA/PyTorch tooling, FPGA-based systems, and circuit testing.
             </p>
             <p>
-              I&apos;m currently pursuing an M.S. in Electrical &amp; Computer Engineering at Southern Illinois University Carbondale, where I work on simulation-aware AI for circuit testing and manage UNIX/EDA lab infrastructure supporting Synopsys/Cadence research users.
+              I completed an M.S. in Electrical &amp; Computer Engineering at Southern Illinois University Carbondale in August 2026. As a research assistant, I worked on VLSI test, ATPG, and simulation-aware AI for circuit testing, and I managed the UNIX/EDA lab infrastructure. I also hold a B.Sc. (Hons) in Electronic &amp; Telecommunication Engineering from the University of Moratuwa.
+            </p>
+            <p>
+              I co-authored{" "}
+              <a
+                href="https://arxiv.org/abs/2510.02707"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#0071e3] hover:underline"
+              >
+                A Statistical Method for Attack-Agnostic Adversarial Attack Detection with Compressive Sensing Comparison
+              </a>{" "}
+              with Spyros Tragoudas (arXiv:2510.02707, October 2025).
+            </p>
+            <p>
+              I&apos;m interested in systems software, embedded Linux, EDA and DFT, and ML systems.
             </p>
             <p>Here are a few technologies I&apos;ve been working with recently:</p>
             <ul className="grid grid-cols-2 gap-2 mt-4">

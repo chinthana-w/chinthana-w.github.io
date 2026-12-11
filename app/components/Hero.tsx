@@ -2,7 +2,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[80vh] pt-20 flex items-center justify-center overflow-hidden"
+      className="relative min-h-[80vh] pt-10 pb-28 md:pt-20 md:pb-0 flex items-center justify-center overflow-hidden"
     >
       {/* Ambient glow orbs */}
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-[#0071e3]/6 blur-[120px] pointer-events-none" />
@@ -27,22 +27,22 @@ export default function Hero() {
           Hi, my name is
         </p>
 
-        <h1 className="text-5xl md:text-7xl font-bold text-[#1d1d1f] mb-4 tracking-tight">
+        <h1 className="text-4xl md:text-7xl font-bold text-[#1d1d1f] mb-3 md:mb-4 tracking-tight">
           Chinthana Wimalasuriya.
         </h1>
 
-        <h2 className="text-3xl md:text-5xl font-bold text-[#6e6e73] mb-6">
-          I build systems software, AI tools, and hardware-aware workflows.
+        <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-[#6e6e73] mb-4 md:mb-6">
+          I build DFT software, systems tools, and hardware-aware workflows.
         </h2>
 
-        <p className="max-w-2xl mx-auto text-lg text-[#6e6e73] leading-relaxed mb-3">
-          Software engineer and M.S. ECE candidate with experience across production software, systems tooling, ML workflows, and ASIC/EDA-adjacent research. I work with TypeScript, Python, React, AWS, C/C++, CUDA, PyTorch, Verilog, and Linux-based engineering tools, with a track record of taking ambiguous technical problems from requirements to deployment.
+        <p className="max-w-2xl mx-auto text-base md:text-lg text-[#6e6e73] leading-snug md:leading-relaxed mb-2 md:mb-3">
+          R&amp;D Software Engineer at Cadence Design Systems in Austin, on the Modus DFT/ATPG team. M.S. in Electrical &amp; Computer Engineering, Southern Illinois University Carbondale, August 2026. Research in VLSI test, ATPG, and simulation-aware AI for circuit testing.
         </p>
-        <p className="max-w-2xl mx-auto text-lg text-[#0071e3] font-mono mb-10">
-          Open to high-ownership software, systems, DFT/ASIC, EDA tooling, and AI-assisted engineering roles.
+        <p className="max-w-2xl mx-auto text-base md:text-lg text-[#0071e3] font-mono leading-snug md:leading-relaxed mb-4 md:mb-10">
+          Interested in systems software, embedded Linux, EDA and DFT, and ML systems.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <a
             href="#projects"
             className="relative overflow-hidden inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#0071e3] border border-[#0071e3] shadow-[0_4px_20px_rgba(0,113,227,0.25)] text-white font-semibold hover:bg-[#0064c8] transition-all duration-200"
@@ -71,10 +71,11 @@ export default function Hero() {
         </div>
 
         <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2">
+          {/* FLAG(chinthana): "4+ years experience" is unchanged. Cut+Dry (Mar 2020–May 2023), the Wave internship (Jul 2017–Apr 2018), Cadence (Aug 2026–present), and the unverified Research Assistant start can be totaled in more than one way. */}
           {[
             "4+ years experience",
             "Software + Systems",
-            "ASIC/EDA Research",
+            "DFT/ATPG Software",
             "AI-Assisted Tools",
           ].map((label) => (
             <span
