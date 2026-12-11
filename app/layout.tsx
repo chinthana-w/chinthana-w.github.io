@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import ChatWidget from "./components/ChatWidget";
+import ChatWidget from "@/app/components/ChatWidget";
 import { CONTACT_EMAIL } from "@/app/lib/constants";
+import { SITE_URL } from "@/lib/site";
 
 const siteTitle = "Chinthana Wimalasuriya | R&D Software Engineer";
 const siteDescription =
@@ -21,14 +22,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://chinthana-w.github.io"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: siteTitle,
     template: "%s | Chinthana Wimalasuriya",
   },
   description: siteDescription,
   applicationName: "Chinthana Wimalasuriya",
-  authors: [{ name: "Chinthana Wimalasuriya", url: "https://chinthana-w.github.io/" }],
+  authors: [{ name: "Chinthana Wimalasuriya", url: `${SITE_URL}/` }],
   creator: "Chinthana Wimalasuriya",
   keywords: [
     "Chinthana Wimalasuriya",
@@ -73,12 +74,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     "@graph": [
       {
         "@type": "Person",
-        "@id": "https://chinthana-w.github.io/#person",
+        "@id": `${SITE_URL}/#person`,
         name: "Chinthana Wimalasuriya",
-        url: "https://chinthana-w.github.io/",
+        url: `${SITE_URL}/`,
         email: CONTACT_EMAIL,
         jobTitle: "R&D Software Engineer",
-        image: "https://chinthana-w.github.io/og.png",
+        image: `${SITE_URL}/og.png`,
         description: siteDescription,
         worksFor: {
           "@type": "Organization",
@@ -125,12 +126,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       },
       {
         "@type": "WebSite",
-        "@id": "https://chinthana-w.github.io/#website",
-        url: "https://chinthana-w.github.io/",
+        "@id": `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
         name: "Chinthana Wimalasuriya",
         description: siteDescription,
         inLanguage: "en",
-        publisher: { "@id": "https://chinthana-w.github.io/#person" },
+        publisher: { "@id": `${SITE_URL}/#person` },
       },
     ],
   };
@@ -148,7 +149,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         {children}
-        <ChatWidget />
+        {process.env.NEXT_PUBLIC_CHAT_ENABLED === "true" ? <ChatWidget /> : null}
       </body>
     </html>
   );

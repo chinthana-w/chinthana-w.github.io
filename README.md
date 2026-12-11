@@ -36,7 +36,7 @@ npm run lint
 
 ## Deployment
 
-The site is automatically deployed to GitHub Pages via the CI/CD pipeline defined in `.github/workflows/deploy.yml` whenever changes are pushed to the `main` branch.
+The site is automatically deployed to GitHub Pages via the CI/CD pipeline defined in `.github/workflows/deploy.yml` whenever changes are pushed to the `main` branch. The chatbot is not part of that build. How the separate Vercel chat endpoint works, and how to turn it back on, is in [docs/DEPLOY-VERCEL.md](docs/DEPLOY-VERCEL.md).
 
 To enable GitHub Pages on your fork:
 1. Go to **Settings → Pages**

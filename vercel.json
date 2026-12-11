@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "node scripts/build-resume-text.mjs && node scripts/build-corpus-embeddings.mjs",
+  "functions": {
+    "api/chat.ts": {
+      "maxDuration": 60,
+      "includeFiles": "{app/lib/resume-text.ts,app/lib/constants.ts,lib/site.ts,lib/server/**}",
+      "excludeFiles": "**/*.test.ts"
+    }
+  }
+}
