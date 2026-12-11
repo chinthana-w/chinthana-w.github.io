@@ -1,6 +1,6 @@
 # Chat API on Vercel
 
-The site itself stays a Next.js static export on GitHub Pages at `https://chinthana-w.github.io`. Vercel hosts only `POST /api/chat`. `vercel.json` sets the framework to Other and the build command to the embedding script, so this project does not run `next build`.
+The site itself stays a Next.js static export on GitHub Pages at `https://chinthana-w.github.io`. Vercel hosts only `POST /api/chat`. `vercel.json` sets the framework to Other and the build command to regenerate `app/lib/resume-text.ts` from `docs/resume.tex`, then write embeddings. It does not run `next build`.
 
 In the Vercel project settings, leave the root directory as the repo root and do not override the framework back to Next.js. After the first deploy, `https://<project>.vercel.app/api/chat` should answer. A POST with `Origin: https://chinthana-w.github.io` returns 503 while chat is off. A POST with no Origin returns 403.
 

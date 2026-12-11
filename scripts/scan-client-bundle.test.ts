@@ -2,7 +2,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { findViolations } from "./scan-client-bundle.mjs";
+import { findViolations, outputRulesFor } from "./scan-client-bundle.mjs";
 
 const keyRule = { name: "key pattern", re: /AIza[0-9A-Za-z_-]{20,}/ };
 const nameRule = { name: "public gemini env", re: /NEXT_PUBLIC_GEMINI/ };
@@ -36,5 +36,12 @@ describe("bundle scan", () => {
     const name = ["NEXT_PUBLIC", "GEMINI_API_KEY"].join("_");
     writeFileSync(join(dir, "widget.js"), `const name = ${JSON.stringify(name)};\n`);
     expect(findViolations(dir, [nameRule])).toHaveLength(1);
+  });
+
+  it("allows the widget label only when chat is compiled in", () => {
+    dir = mkdtempSync(join(tmpdir(), "scan-"));
+    writeFileSync(join(dir, "widget.js"), "Ask Sif\n");
+    expect(findViolations(dir, outputRulesFor(false)).some((hit) => hit.includes("chat widget"))).toBe(true);
+    expect(findViolations(dir, outputRulesFor(true)).some((hit) => hit.includes("chat widget"))).toBe(false);
   });
 });

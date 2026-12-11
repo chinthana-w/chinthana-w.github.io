@@ -48,16 +48,22 @@ function walk(dir, rules, hits) {
   }
 }
 
-const outputRules = [
+const leakRules = [
   { name: "key pattern", re: /AIza[0-9A-Za-z_-]{20,}/ },
   { name: "public gemini env", re: /NEXT_PUBLIC_GEMINI/ },
   { name: "gemini endpoint", re: /generativelanguage/ },
-  { name: "chat widget", re: /Ask Sif/ },
   { name: "embedding model", re: /gemini-embedding/ },
   { name: "flash lite model", re: /gemini-3\.5-flash-lite/ },
   { name: "retired flash model", re: /gemini-2\.5-flash/ },
   { name: "retired embed model", re: /text-embedding-004/ },
 ];
+
+const widgetRule = { name: "chat widget", re: /Ask Sif/ };
+
+/** The button label is expected once chat is compiled in. Leak rules always apply. */
+export function outputRulesFor(chatEnabled) {
+  return chatEnabled ? leakRules : [...leakRules, widgetRule];
+}
 
 const sourceRules = [
   { name: "key pattern", re: /AIza[0-9A-Za-z_-]{20,}/ },
@@ -65,6 +71,8 @@ const sourceRules = [
 ];
 
 function runCli() {
+  const chatEnabled = process.env.NEXT_PUBLIC_CHAT_ENABLED === "true";
+  const outputRules = outputRulesFor(chatEnabled);
   const hits = [];
   for (const dir of ["out", ".next/static"]) {
     if (!existsSync(dir)) {

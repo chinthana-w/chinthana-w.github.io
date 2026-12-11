@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm ci",
-  "buildCommand": "node scripts/build-corpus-embeddings.mjs",
+  "buildCommand": "node scripts/build-resume-text.mjs && node scripts/build-corpus-embeddings.mjs",
   "functions": {
     "api/chat.ts": {
       "maxDuration": 60,
