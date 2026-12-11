@@ -259,7 +259,7 @@ export default function ChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-6 right-4 z-50 flex flex-col items-end gap-3 md:right-6">
+    <div className="fixed bottom-32 right-4 z-50 flex flex-col items-end gap-3 lg:bottom-6 lg:right-6">
       {open && (
         <div
           className="flex flex-col overflow-hidden rounded-2xl shadow-2xl"
@@ -271,7 +271,7 @@ export default function ChatWidget() {
             style={{ background: "#f5f5f7", borderBottom: "1px solid #d2d2d7" }}
           >
             <div className="flex items-center gap-2">
-              <span style={{ color: "#0071e3" }}>
+              <span style={{ color: "#0066cc" }}>
                 <SifIcon />
               </span>
               <span className="text-sm font-semibold" style={{ color: "#1d1d1f" }}>
@@ -311,7 +311,7 @@ export default function ChatWidget() {
                     <a
                       href={`mailto:${CONTACT_EMAIL}?subject=Question%20from%20Portfolio`}
                       className="font-semibold underline"
-                      style={{ color: "#0071e3" }}
+                      style={{ color: "#0066cc" }}
                     >
                       Send an email
                     </a>
@@ -322,7 +322,7 @@ export default function ChatWidget() {
                     style={{
                       maxWidth: "85%",
                       ...(m.role === "user"
-                        ? { background: "#0071e3", color: "#ffffff" }
+                        ? { background: "#0066cc", color: "#ffffff" }
                         : {
                             background: "#f5f5f7",
                             color: "#1d1d1f",
@@ -374,7 +374,7 @@ export default function ChatWidget() {
               type="submit"
               disabled={!input.trim() || loading}
               className="rounded-full px-3 py-1.5 text-xs font-semibold transition-opacity disabled:opacity-40"
-              style={{ background: "#0071e3", color: "#ffffff" }}
+              style={{ background: "#0066cc", color: "#ffffff" }}
             >
               Send
             </button>
@@ -385,7 +385,7 @@ export default function ChatWidget() {
       {/* Toggle button */}
       <button
         onClick={() => setOpen((o) => !o)}
-        className="relative overflow-hidden flex items-center gap-2 px-4 py-3 rounded-full backdrop-blur-xl bg-[#0071e3] border border-[#0064c8] shadow-[0_4px_24px_rgba(0,113,227,0.30),0_2px_12px_rgba(0,0,0,0.10)] text-white transition-all duration-200 hover:scale-105 hover:bg-[#0064c8]"
+        className="relative overflow-hidden flex items-center gap-2 px-4 py-3 rounded-full backdrop-blur-xl bg-[#0066cc] border border-[#0057a8] shadow-[0_4px_24px_rgba(0,113,227,0.30),0_2px_12px_rgba(0,0,0,0.10)] text-white transition-all duration-200 hover:scale-105 hover:bg-[#0057a8]"
         aria-label={open ? "Close Sif" : "Ask Sif"}
       >
         <span className="absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.10] to-transparent pointer-events-none" aria-hidden="true" />

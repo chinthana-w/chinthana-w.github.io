@@ -59,7 +59,7 @@ export default function Hobbies() {
     <section id="hobbies" className="py-24 px-6 bg-[#fafafa]">
       <div className="max-w-5xl mx-auto">
         <h2 className="text-3xl font-bold text-[#1d1d1f] mb-2">
-          <span className="text-[#0071e3] font-mono text-xl mr-3">08.</span>
+          <span className="text-[#0066cc] font-mono text-xl mr-3">08.</span>
           Off the Clock
         </h2>
         <div className="w-48 h-0.5 bg-[#d2d2d7] mb-12" />
@@ -68,7 +68,7 @@ export default function Hobbies() {
           {HOBBIES.map((hobby) => (
             <div
               key={hobby.title}
-              className="group bg-[#f0f4ff] border border-[#c7d7f5] rounded-2xl overflow-hidden flex flex-col hover:border-[#0071e3]/40 transition-all duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] shadow-sm"
+              className="group bg-[#f0f4ff] border border-[#c7d7f5] rounded-2xl overflow-hidden flex flex-col hover:border-[#0066cc]/40 transition-all duration-300 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] shadow-sm"
             >
               {/* Photo strip — shown when images are provided */}
               {hobby.images.length > 0 && (
@@ -85,7 +85,7 @@ export default function Hobbies() {
                     <div key={i} className="relative aspect-video overflow-hidden">
                       <Image
                         src={src}
-                        alt={`${hobby.title} photo ${i + 1}`}
+                        alt={`${hobby.title} by Chinthana Wimalasuriya, photo ${i + 1}`}
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                         sizes="(max-width: 768px) 100vw, 33vw"
@@ -97,7 +97,7 @@ export default function Hobbies() {
 
               <div className="p-8 flex flex-col flex-1">
               {hobby.images.length === 0 && (
-                <div className="text-[#0071e3]/50 group-hover:text-[#0071e3] transition-colors duration-300 mb-5">
+                <div className="text-[#0066cc]/50 group-hover:text-[#0066cc] transition-colors duration-300 mb-5">
                   {hobby.icon}
                 </div>
               )}
@@ -112,7 +112,7 @@ export default function Hobbies() {
                 {hobby.highlights.map((tag) => (
                   <span
                     key={tag}
-                    className="text-xs font-mono text-[#0071e3] bg-[#0071e3]/8 px-2.5 py-1 rounded-full"
+                    className="text-xs font-mono text-[#0066cc] bg-[#0066cc]/8 px-2.5 py-1 rounded-full"
                   >
                     {tag}
                   </span>

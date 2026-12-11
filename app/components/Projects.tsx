@@ -94,7 +94,7 @@ export default function Projects() {
     <section id="projects" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl font-bold text-[#1d1d1f] mb-2">
-          <span className="text-[#0071e3] font-mono text-xl mr-3">06.</span>
+          <span className="text-[#0066cc] font-mono text-xl mr-3">06.</span>
           Additional GitHub Projects
         </h2>
         <div className="w-48 h-0.5 bg-[#d2d2d7] mb-4" />
@@ -104,7 +104,7 @@ export default function Projects() {
             href={`https://github.com/${GITHUB_USERNAME}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#0071e3] hover:underline"
+            className="text-[#0066cc] underline"
           >
             my GitHub profile
           </a>{" "}
@@ -135,7 +135,7 @@ export default function Projects() {
               href={`https://github.com/${GITHUB_USERNAME}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#0071e3] hover:underline"
+              className="text-[#0066cc] underline"
             >
               View GitHub Profile →
             </a>
@@ -153,12 +153,12 @@ export default function Projects() {
             {repos.map((repo) => (
               <article
                 key={repo.id}
-                className="group bg-[#f8f8fc] border border-[#ddddf5] rounded-xl p-6 flex flex-col hover:border-[#0071e3]/40 hover:-translate-y-1 transition-all duration-300 shadow-sm"
+                className="group bg-[#f8f8fc] border border-[#ddddf5] rounded-xl p-6 flex flex-col hover:border-[#0066cc]/40 hover:-translate-y-1 transition-all duration-300 shadow-sm"
               >
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <svg
-                      className="w-5 h-5 text-[#0071e3]"
+                      className="w-5 h-5 text-[#0066cc]"
                       fill="currentColor"
                       viewBox="0 0 16 16"
                       aria-hidden="true"
@@ -169,7 +169,7 @@ export default function Projects() {
                       href={repo.html_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors truncate"
+                      className="font-semibold text-[#1d1d1f] group-hover:text-[#0066cc] transition-colors truncate"
                     >
                       {repo.name}
                     </a>
@@ -178,7 +178,7 @@ export default function Projects() {
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#6e6e73] hover:text-[#0071e3] transition-colors flex-shrink-0 ml-2"
+                    className="text-[#6e6e73] hover:text-[#0066cc] transition-colors flex-shrink-0 ml-2"
                     aria-label={`Open ${repo.name} on GitHub`}
                   >
                     <ExternalLinkIcon />
@@ -194,7 +194,7 @@ export default function Projects() {
                     {repo.topics.slice(0, 3).map((topic) => (
                       <span
                         key={topic}
-                        className="text-xs px-2 py-0.5 rounded-full bg-[#0071e3]/8 text-[#0071e3] font-mono"
+                        className="text-xs px-2 py-0.5 rounded-full bg-[#0066cc]/8 text-[#0066cc] font-mono"
                       >
                         {topic}
                       </span>
@@ -234,7 +234,7 @@ export default function Projects() {
             href={`https://github.com/${GITHUB_USERNAME}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative overflow-hidden inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0071e3]/8 border border-[#0071e3]/25 shadow-[0_2px_12px_rgba(0,113,227,0.08)] text-[#0071e3] font-semibold hover:bg-[#0071e3]/14 transition-all duration-200"
+            className="relative overflow-hidden inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0066cc]/8 border border-[#0066cc]/25 shadow-[0_2px_12px_rgba(0,113,227,0.08)] text-[#0066cc] font-semibold hover:bg-[#0066cc]/14 transition-all duration-200"
           >
             <span className="absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.07] to-transparent pointer-events-none" aria-hidden="true" />
             <span className="relative flex items-center gap-2">View All on GitHub

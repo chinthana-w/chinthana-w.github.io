@@ -1,13 +1,28 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import { BLOG_POSTS } from "@/app/lib/blog";
 
+export const metadata: Metadata = {
+  title: "Blog",
+  description:
+    "Writing by Chinthana Wimalasuriya on systems engineering, AI workflows, and ATPG research.",
+  alternates: { canonical: "/blog/" },
+  openGraph: {
+    url: "/blog/",
+    title: "Blog | Chinthana Wimalasuriya",
+    description:
+      "Writing by Chinthana Wimalasuriya on systems engineering, AI workflows, and ATPG research.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Chinthana Wimalasuriya" }],
+  },
+};
+
 export default function BlogIndexPage() {
   return (
     <>
       <Navbar />
-      <main className="pt-28 pb-20 px-6">
+      <main id="content" className="pt-28 pb-20 px-6">
         <section className="max-w-6xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold text-[#1d1d1f] mb-4">
             Blog
@@ -21,12 +36,12 @@ export default function BlogIndexPage() {
             {BLOG_POSTS.map((post) => (
               <article
                 key={post.slug}
-                className="group bg-[#f8f8fc] border border-[#ddddf5] rounded-2xl p-8 hover:border-[#0071e3]/40 hover:shadow-[0_8px_28px_rgba(0,0,0,0.08)] transition-all duration-300"
+                className="group bg-[#f8f8fc] border border-[#ddddf5] rounded-2xl p-8 hover:border-[#0066cc]/40 hover:shadow-[0_8px_28px_rgba(0,0,0,0.08)] transition-all duration-300"
               >
-                <p className="text-xs font-mono text-[#0071e3] uppercase tracking-widest mb-3">
+                <p className="text-xs font-mono text-[#0066cc] uppercase tracking-widest mb-3">
                   {post.date}
                 </p>
-                <h2 className="text-2xl font-bold text-[#1d1d1f] mb-4 group-hover:text-[#0071e3] transition-colors">
+                <h2 className="text-2xl font-bold text-[#1d1d1f] mb-4 group-hover:text-[#0066cc] transition-colors">
                   {post.title}
                 </h2>
                 <p className="text-[#1a1a1a] leading-relaxed mb-6 max-w-4xl">
@@ -34,9 +49,9 @@ export default function BlogIndexPage() {
                 </p>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="text-[#0071e3] font-semibold hover:underline"
+                  className="text-[#0066cc] font-semibold underline"
                 >
-                  Read full article →
+                  Read full article: {post.title}
                 </Link>
               </article>
             ))}

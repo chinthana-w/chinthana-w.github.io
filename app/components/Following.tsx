@@ -5,7 +5,7 @@ export default function Following() {
     <section id="following" className="py-24 px-6" aria-labelledby="following-heading">
       <div className="max-w-5xl mx-auto">
         <h2 id="following-heading" className="text-3xl font-bold text-[#1d1d1f] mb-2">
-          <span className="text-[#0071e3] font-mono text-xl mr-3">04.</span>
+          <span className="text-[#0066cc] font-mono text-xl mr-3">04.</span>
           What I&apos;m Following
         </h2>
         <div className="w-64 h-0.5 bg-[#d2d2d7] mb-4" />
@@ -20,7 +20,7 @@ export default function Following() {
           {trends.items.map((item) => (
             <article
               key={item.title}
-              className="bg-white border border-[#d2d2d7] rounded-xl p-6 shadow-sm hover:border-[#0071e3]/40 transition-colors duration-300 flex flex-col"
+              className="bg-white border border-[#d2d2d7] rounded-xl p-6 shadow-sm hover:border-[#0066cc]/40 transition-colors duration-300 flex flex-col"
             >
               <h3 className="text-[#1d1d1f] font-bold text-lg mb-3">{item.title}</h3>
               <p className="text-[#1a1a1a] text-sm leading-relaxed flex-1">{item.body}</p>
@@ -30,7 +30,7 @@ export default function Following() {
                     href={item.sourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-mono text-[#0071e3] hover:underline"
+                    className="text-xs font-mono text-[#0066cc] underline"
                   >
                     {item.sourceLabel || item.sourceUrl}
                   </a>

@@ -52,14 +52,14 @@ function TimelineCard({
   align: "left" | "right";
 }) {
   const isWork = item.type === "work";
-  const accentText = isWork ? "text-[#0071e3]" : "text-[#5e5ce6]";
-  const accentBorder = isWork ? "border-[#0071e3]/40" : "border-[#5e5ce6]/40";
-  const accentBg = isWork ? "bg-[#0071e3]/8" : "bg-[#5e5ce6]/8";
+  const accentText = isWork ? "text-[#0066cc]" : "text-[#5e5ce6]";
+  const accentBorder = isWork ? "border-[#0066cc]/40" : "border-[#5e5ce6]/40";
+  const accentBg = isWork ? "bg-[#0066cc]/8" : "bg-[#5e5ce6]/8";
   const cardBg = isWork ? "bg-[#f0f7ff]" : "bg-[#f5f4ff]";
   const accentGlow = isWork
     ? "hover:shadow-[0_4px_24px_rgba(0,113,227,0.12)]"
     : "hover:shadow-[0_4px_24px_rgba(94,92,230,0.12)]";
-  const bulletColor = isWork ? "text-[#0071e3]" : "text-[#5e5ce6]";
+  const bulletColor = isWork ? "text-[#0066cc]" : "text-[#5e5ce6]";
 
   return (
     <div
@@ -103,7 +103,7 @@ function TimelineCard({
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`text-xs font-mono ${accentText} hover:underline`}
+              className={`text-xs font-mono ${accentText} underline`}
             >
               {link.label}
             </a>
@@ -119,7 +119,7 @@ export default function Timeline() {
     <section id="experience" className="py-24 px-6 bg-white">
       <div className="max-w-5xl mx-auto">
         <h2 className="text-3xl font-bold text-[#1d1d1f] mb-2">
-          <span className="text-[#0071e3] font-mono text-xl mr-3">03.</span>
+          <span className="text-[#0066cc] font-mono text-xl mr-3">03.</span>
           Experience
         </h2>
         <div className="w-40 h-0.5 bg-[#d2d2d7] mb-6" />
@@ -127,7 +127,7 @@ export default function Timeline() {
         {/* Legend */}
         <div className="flex gap-6 mb-12">
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full border-2 border-[#0071e3] bg-white flex-shrink-0" />
+            <span className="w-3 h-3 rounded-full border-2 border-[#0066cc] bg-white flex-shrink-0" />
             <span className="text-[#3a3a3a] text-xs font-mono">Work</span>
           </div>
           <div className="flex items-center gap-2">
@@ -143,7 +143,7 @@ export default function Timeline() {
           <div className="flex flex-col gap-10">
             {TIMELINE_ITEMS.map((item, i) => {
               const isWork = item.type === "work";
-                  const dotBorder = isWork ? "border-[#0071e3]" : "border-[#5e5ce6]";
+                  const dotBorder = isWork ? "border-[#0066cc]" : "border-[#5e5ce6]";
               const dotGlow = isWork
                 ? "shadow-[0_0_8px_rgba(0,113,227,0.4)]"
                 : "shadow-[0_0_8px_rgba(94,92,230,0.4)]";
@@ -168,7 +168,7 @@ export default function Timeline() {
                       {isCardLeft ? (
                         <TimelineCard item={item} align="right" />
                       ) : (
-                        <span className={`font-mono text-xs font-semibold ${isWork ? "text-[#0071e3]" : "text-[#5e5ce6]"}`}>
+                        <span className={`font-mono text-xs font-semibold ${isWork ? "text-[#0066cc]" : "text-[#5e5ce6]"}`}>
                           {item.period}
                         </span>
                       )}
@@ -181,7 +181,7 @@ export default function Timeline() {
                       {!isCardLeft ? (
                         <TimelineCard item={item} align="left" />
                       ) : (
-                        <span className={`font-mono text-xs font-semibold ${isWork ? "text-[#0071e3]" : "text-[#5e5ce6]"}`}>
+                        <span className={`font-mono text-xs font-semibold ${isWork ? "text-[#0066cc]" : "text-[#5e5ce6]"}`}>
                           {item.period}
                         </span>
                       )}

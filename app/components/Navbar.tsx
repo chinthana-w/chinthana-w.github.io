@@ -102,11 +102,11 @@ export default function Navbar() {
   return (
     <>
       {/* ── Desktop: fixed top nav — transparent bar, one big pill in center ── */}
-      <nav className="fixed top-0 left-0 right-0 z-50 hidden lg:flex items-center justify-between px-8 py-5">
+      <nav aria-label="Primary" className="fixed top-0 left-0 right-0 z-50 hidden lg:flex items-center justify-between px-8 py-5">
         {/* Logo pill */}
         <a
           href={logoHref}
-          className="relative overflow-hidden flex items-center px-4 py-1.5 rounded-full bg-white/40 backdrop-blur-2xl border border-white/40 shadow-[0_4px_20px_rgba(0,0,0,0.10),inset_0_1px_0_rgba(255,255,255,0.8)] text-[#0071e3] font-bold font-mono tracking-tight hover:bg-white/55 transition-all duration-200"
+          className="relative overflow-hidden flex items-center px-4 py-1.5 rounded-full bg-white/40 backdrop-blur-2xl border border-white/40 shadow-[0_4px_20px_rgba(0,0,0,0.10),inset_0_1px_0_rgba(255,255,255,0.8)] text-[#0066cc] font-bold font-mono tracking-tight hover:bg-white/55 transition-all duration-200"
         >
           <span className="absolute inset-0 rounded-full bg-gradient-to-b from-white/25 to-transparent pointer-events-none" aria-hidden="true" />
           <span className="relative">chinthana-w</span>
@@ -143,7 +143,7 @@ export default function Navbar() {
           href="https://github.com/chinthana-w"
           target="_blank"
           rel="noopener noreferrer"
-          className="relative overflow-hidden text-sm px-4 py-2 rounded-full bg-white/40 backdrop-blur-2xl border border-white/40 shadow-[0_4px_20px_rgba(0,0,0,0.10),inset_0_1px_0_rgba(255,255,255,0.8)] text-[#0071e3] hover:bg-white/55 hover:text-[#1d1d1f] transition-all duration-200 font-semibold"
+          className="relative overflow-hidden text-sm px-4 py-2 rounded-full bg-white/40 backdrop-blur-2xl border border-white/40 shadow-[0_4px_20px_rgba(0,0,0,0.10),inset_0_1px_0_rgba(255,255,255,0.8)] text-[#0066cc] hover:bg-white/55 hover:text-[#1d1d1f] transition-all duration-200 font-semibold"
         >
           <span className="absolute inset-0 rounded-full bg-gradient-to-b from-white/25 to-transparent pointer-events-none" aria-hidden="true" />
           <span className="relative">GitHub</span>
@@ -151,7 +151,7 @@ export default function Navbar() {
       </nav>
 
       {/* ── Mobile: fixed bottom nav — one big pill, active inner pill ── */}
-      <nav className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 lg:hidden">
+      <nav aria-label="Primary" className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 lg:hidden">
         <div className="relative flex items-center px-1.5 py-1.5 rounded-full bg-white/30 backdrop-blur-2xl border border-white/35 shadow-[0_8px_32px_rgba(0,0,0,0.10),inset_0_1px_0_rgba(255,255,255,0.65)]">
           <span className="absolute inset-0 rounded-full bg-gradient-to-b from-white/20 to-transparent pointer-events-none" aria-hidden="true" />
           {NAV_LINKS.map((link) => {
@@ -161,7 +161,7 @@ export default function Navbar() {
                 key={link.href}
                 href={resolveNavHref(link.href)}
                 aria-label={link.label}
-                className={`relative flex flex-col items-center gap-0.5 px-2.5 py-2 rounded-full font-semibold transition-all duration-300 select-none ${
+                className={`relative flex flex-col items-center justify-center gap-0.5 min-h-11 min-w-11 rounded-full font-semibold transition-all duration-300 select-none ${
                   isActive ? "text-[#1d1d1f]" : "text-[#555]"
                 }`}
               >
