@@ -1,4 +1,4 @@
-import { SOCIAL_LINKS } from "@/app/lib/constants";
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/app/lib/constants";
 
 function GitHubIcon() {
   return (
@@ -58,7 +58,7 @@ export default function Contact() {
         </p>
 
         <a
-          href={`mailto:chinthana.w@siu.edu`}
+          href={`mailto:${CONTACT_EMAIL}`}
           className="relative overflow-hidden inline-flex items-center justify-center px-10 py-4 rounded-full bg-[#0071e3] border border-[#0071e3] shadow-[0_4px_20px_rgba(0,113,227,0.25)] text-white font-semibold hover:bg-[#0064c8] transition-all duration-200 text-lg mb-12"
         >
           <span className="absolute inset-0 rounded-full bg-gradient-to-b from-white/[0.08] to-transparent pointer-events-none" aria-hidden="true" />

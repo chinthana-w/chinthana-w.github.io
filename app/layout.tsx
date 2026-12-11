@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ChatWidget from "./components/ChatWidget";
+import { CONTACT_EMAIL } from "@/app/lib/constants";
 
 const siteTitle = "Chinthana Wimalasuriya | R&D Software Engineer";
 const siteDescription =
@@ -46,7 +47,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     "@type": "Person",
     name: "Chinthana Wimalasuriya",
     url: "https://chinthana-w.github.io",
+    email: CONTACT_EMAIL,
     jobTitle: "R&D Software Engineer",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Austin",
+      addressRegion: "TX",
+      addressCountry: "US",
+    },
     description: "R&D Software Engineer at Cadence Design Systems, working on DFT/ATPG software on the Modus team. M.S. in Electrical and Computer Engineering from Southern Illinois University Carbondale.",
     worksFor: {
       "@type": "Organization",

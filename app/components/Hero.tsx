@@ -1,3 +1,5 @@
+import { experienceYearsLabel } from "@/app/lib/constants";
+
 export default function Hero() {
   return (
     <section
@@ -71,9 +73,8 @@ export default function Hero() {
         </div>
 
         <div className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-2">
-          {/* FLAG(chinthana): "4+ years experience" is unchanged. Cut+Dry (Mar 2020–May 2023), the Wave internship (Jul 2017–Apr 2018), Cadence (Aug 2026–present), and the unverified Research Assistant start can be totaled in more than one way. */}
           {[
-            "4+ years experience",
+            experienceYearsLabel(),
             "Software + Systems",
             "DFT/ATPG Software",
             "AI-Assisted Tools",

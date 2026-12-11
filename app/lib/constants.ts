@@ -17,9 +17,18 @@ export interface TimelineLink {
   href: string;
 }
 
+export interface YearMonth {
+  year: number;
+  month: number;
+}
+
 export interface TimelineItem {
   type: TimelineItemType;
   period: string;
+  /** Inclusive start month for professional-experience math. Work entries only. */
+  start?: YearMonth;
+  /** Inclusive end month. "present" runs through the month the site is built. */
+  end?: YearMonth | "present";
   title: string;
   organization: string;
   location: string;
@@ -27,10 +36,14 @@ export interface TimelineItem {
   links?: TimelineLink[];
 }
 
+export const CONTACT_EMAIL = "cwimalasuriya@gmail.com";
+
 export const TIMELINE_ITEMS: TimelineItem[] = [
   {
     type: "work",
     period: "Aug 2026 – Present",
+    start: { year: 2026, month: 8 },
+    end: "present",
     title: "R&D Software Engineer",
     organization: "Cadence Design Systems",
     location: "Austin, TX",
@@ -58,8 +71,10 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     type: "work",
-    // FLAG(chinthana): cv-main lists this as Jun 2023 – Aug 2026 and comments that the start date should be verified. The August 2026 end matches M.S. completion. Confirm the start month before treating it as final.
-    period: "Jun 2023 – Aug 2026",
+    // Confirmed start is May 25, 2023. Displayed as May 2023.
+    period: "May 2023 – Aug 2026",
+    start: { year: 2023, month: 5 },
+    end: { year: 2026, month: 8 },
     title: "Research Assistant",
     organization: "Southern Illinois University Carbondale",
     location: "Carbondale, IL",
@@ -74,6 +89,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   {
     type: "work",
     period: "Mar 2020 – May 2023",
+    start: { year: 2020, month: 3 },
+    end: { year: 2023, month: 5 },
     title: "Logistics Engineering Team Lead & Senior Software Engineer",
     organization: "Cut+Dry",
     location: "San Jose, CA (Remote)",
@@ -100,6 +117,8 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   {
     type: "work",
     period: "Jul 2017 – Apr 2018",
+    start: { year: 2017, month: 7 },
+    end: { year: 2018, month: 4 },
     title: "Software Engineering Intern — ML Systems",
     organization: "Wave Computing",
     location: "Santa Clara, CA (Remote)",
@@ -111,6 +130,38 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
     ],
   },
 ];
+
+function monthIndex(value: YearMonth): number {
+  return value.year * 12 + value.month - 1;
+}
+
+/** Whole years of work, overlapping months counted once, rounded down. */
+export function experienceYearsLabel(
+  items: TimelineItem[] = TIMELINE_ITEMS,
+  asOf: YearMonth = {
+    year: new Date().getUTCFullYear(),
+    month: new Date().getUTCMonth() + 1,
+  },
+): string {
+  const ranges: Array<[number, number]> = [];
+  for (const item of items) {
+    if (item.type !== "work" || !item.start) continue;
+    const end = !item.end || item.end === "present" ? asOf : item.end;
+    const startIndex = monthIndex(item.start);
+    const endIndex = monthIndex(end);
+    if (endIndex < startIndex) continue;
+    ranges.push([startIndex, endIndex]);
+  }
+  ranges.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const merged: Array<[number, number]> = [];
+  for (const range of ranges) {
+    const last = merged[merged.length - 1];
+    if (!last || range[0] > last[1]) merged.push([range[0], range[1]]);
+    else last[1] = Math.max(last[1], range[1]);
+  }
+  const months = merged.reduce((total, [start, end]) => total + (end - start + 1), 0);
+  return `${Math.floor(months / 12)}+ years experience`;
+}
 
 export const SKILLS = [
   { category: "Languages", items: ["Python", "C/C++", "TypeScript", "JavaScript", "SQL", "Verilog", "Assembly", "PHP", "Rust", "Java", "TCL"] },
@@ -181,6 +232,5 @@ export const NOTABLE_PROJECTS = [
 export const SOCIAL_LINKS = [
   { label: "GitHub", href: `https://github.com/${GITHUB_USERNAME}`, icon: "github" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/chinthanaw/", icon: "linkedin" },
-  // FLAG(chinthana): no non-SIU email was provided. cv-main and the existing site both use this mailbox.
-  { label: "Email", href: "mailto:chinthana.w@siu.edu", icon: "email" },
+  { label: "Email", href: `mailto:${CONTACT_EMAIL}`, icon: "email" },
 ];

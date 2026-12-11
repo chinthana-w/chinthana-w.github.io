@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, FormEvent } from "react";
 import { RESUME_TEXT } from "@/app/lib/resume-text";
-import { GITHUB_USERNAME } from "@/app/lib/constants";
+import { CONTACT_EMAIL, GITHUB_USERNAME } from "@/app/lib/constants";
 import { type RagChunk, buildChunks, buildIndex, retrieve } from "@/app/lib/rag";
 
 interface Message {
@@ -309,7 +309,7 @@ export default function ChatWidget() {
                   >
                     That&apos;s a great question for Chinthana directly.{" "}
                     <a
-                      href="mailto:chinthana.w@siu.edu?subject=Question%20from%20Portfolio"
+                      href={`mailto:${CONTACT_EMAIL}?subject=Question%20from%20Portfolio`}
                       className="font-semibold underline"
                       style={{ color: "#0071e3" }}
                     >
