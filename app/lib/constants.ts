@@ -53,7 +53,7 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     type: "education",
-    period: "2022 – Aug 2026",
+    period: "2023 – Aug 2026",
     title: "M.S. in Electrical & Computer Engineering",
     organization: "Southern Illinois University Carbondale",
     location: "Carbondale, IL",
@@ -88,13 +88,14 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     type: "work",
-    period: "Mar 2020 – May 2023",
+    period: "Jul 2021 – May 2023; Mar 2020 – Jun 2021",
     start: { year: 2020, month: 3 },
     end: { year: 2023, month: 5 },
-    title: "Logistics Engineering Team Lead & Senior Software Engineer",
+    title: "Software Engineer II; Software Engineer",
     organization: "Cut+Dry",
     location: "San Jose, CA (Remote)",
     highlights: [
+      "Lead engineer of Track+, Cut+Dry's logistics platform.",
       "Owned production features for the Track+ logistics platform across React, React Native, TypeScript, GraphQL, and AWS-backed services.",
       "Took work from requirements through implementation, testing, deployment, production debugging, and user feedback.",
       "Built user-facing workflows for real-time logistics operations, working directly with product, operations, and end users to turn ambiguous field problems into shipped improvements.",
@@ -116,10 +117,10 @@ export const TIMELINE_ITEMS: TimelineItem[] = [
   },
   {
     type: "work",
-    period: "Jul 2017 – Apr 2018",
-    start: { year: 2017, month: 7 },
-    end: { year: 2018, month: 4 },
-    title: "Software Engineering Intern — ML Systems",
+    period: "Dec 2018 – Jul 2019; Nov 2018 – Dec 2018",
+    start: { year: 2018, month: 11 },
+    end: { year: 2019, month: 7 },
+    title: "Software Engineering Contractor; Engineering Intern",
     organization: "Wave Computing",
     location: "Santa Clara, CA (Remote)",
     highlights: [
