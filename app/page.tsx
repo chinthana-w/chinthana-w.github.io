@@ -11,19 +11,36 @@ import BlogSection from "@/app/components/BlogSection";
 import Hobbies from "@/app/components/Hobbies";
 import Contact from "@/app/components/Contact";
 import Footer from "@/app/components/Footer";
+import {
+  OG_IMAGE,
+  PERSON_FAMILY_NAME,
+  PERSON_GIVEN_NAME,
+  PERSON_NAME,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
+  // absolute avoids the root "%s | Name" template doubling the full name.
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    type: "profile",
     url: "/",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Chinthana Wimalasuriya, R&D Software Engineer at Cadence Design Systems in Austin",
-      },
-    ],
+    siteName: PERSON_NAME,
+    locale: "en_US",
+    firstName: PERSON_GIVEN_NAME,
+    lastName: PERSON_FAMILY_NAME,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 };
 

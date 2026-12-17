@@ -14,7 +14,7 @@ export default function About() {
         <div className="grid md:grid-cols-3 gap-12 items-start">
           <div className="md:col-span-2 space-y-4 text-[#1a1a1a] leading-relaxed">
             <p>
-              I&apos;m an R&amp;D software engineer on the Modus team at Cadence Design Systems, working on DFT/ATPG software. I like owning practical problems end to end: understanding the workflow, building the software, testing the release, and debugging what breaks.
+              I&apos;m Chinthana Wimalasuriya, an R&amp;D software engineer on the Modus team at Cadence Design Systems in Austin, working on DFT/ATPG software. I like owning practical problems end to end: understanding the workflow, building the software, testing the release, and debugging what breaks.
             </p>
             <p>
               Before Cadence, I did production full-stack and backend work at Cut+Dry across React, React Native, TypeScript, GraphQL, and AWS, and earlier compiler and simulator work at Wave Computing. Project work alongside that includes ML systems, CUDA/PyTorch tooling, FPGA-based systems, and circuit testing.

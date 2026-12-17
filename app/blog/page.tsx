@@ -3,18 +3,26 @@ import Link from "next/link";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import { BLOG_POSTS } from "@/app/lib/blog";
+import { OG_IMAGE, PERSON_NAME } from "@/lib/seo";
+
+const blogDescription = `Writing by ${PERSON_NAME} on systems engineering, AI workflows, and ATPG research.`;
 
 export const metadata: Metadata = {
   title: "Blog",
-  description:
-    "Writing by Chinthana Wimalasuriya on systems engineering, AI workflows, and ATPG research.",
+  description: blogDescription,
   alternates: { canonical: "/blog/" },
   openGraph: {
+    type: "website",
     url: "/blog/",
-    title: "Blog | Chinthana Wimalasuriya",
-    description:
-      "Writing by Chinthana Wimalasuriya on systems engineering, AI workflows, and ATPG research.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Chinthana Wimalasuriya" }],
+    title: `Blog | ${PERSON_NAME}`,
+    description: blogDescription,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Blog | ${PERSON_NAME}`,
+    description: blogDescription,
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -29,7 +37,7 @@ export default function BlogIndexPage() {
           </h1>
           <div className="w-24 h-0.5 bg-[#d2d2d7] mb-6" />
           <p className="text-[#6e6e73] max-w-2xl mb-12">
-            Long-form writing on systems engineering, AI workflows, and technical research execution.
+            Long-form writing by {PERSON_NAME} on systems engineering, AI workflows, and technical research execution.
           </p>
 
           <div className="grid gap-6">
