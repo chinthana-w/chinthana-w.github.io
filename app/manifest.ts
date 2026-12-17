@@ -1,13 +1,13 @@
 import type { MetadataRoute } from "next";
+import { PERSON_NAME, SITE_DESCRIPTION } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Chinthana Wimalasuriya",
+    name: PERSON_NAME,
     short_name: "Chinthana W.",
-    description:
-      "R&D Software Engineer at Cadence Design Systems, working on DFT and ATPG software.",
+    description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
     background_color: "#f5f5f7",

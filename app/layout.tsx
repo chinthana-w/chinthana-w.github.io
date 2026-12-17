@@ -1,19 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ChatWidget from "@/app/components/ChatWidget";
-import { CONTACT_EMAIL } from "@/app/lib/constants";
 import { SITE_URL } from "@/lib/site";
-
-const siteTitle = "Chinthana Wimalasuriya | R&D Software Engineer";
-const siteDescription =
-  "Chinthana Wimalasuriya is an R&D Software Engineer at Cadence Design Systems in Austin, working on DFT and ATPG software for the Modus team. M.S. in Electrical and Computer Engineering, Southern Illinois University Carbondale.";
-
-const ogImage = {
-  url: "/og.png",
-  width: 1200,
-  height: 630,
-  alt: "Chinthana Wimalasuriya, R&D Software Engineer at Cadence Design Systems in Austin",
-};
+import {
+  OG_IMAGE,
+  PERSON_FAMILY_NAME,
+  PERSON_GIVEN_NAME,
+  PERSON_NAME,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  buildPersonJsonLd,
+} from "@/lib/seo";
 
 export const viewport: Viewport = {
   themeColor: "#0066cc",
@@ -24,39 +21,50 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: siteTitle,
-    template: "%s | Chinthana Wimalasuriya",
+    default: SITE_TITLE,
+    template: `%s | ${PERSON_NAME}`,
   },
-  description: siteDescription,
-  applicationName: "Chinthana Wimalasuriya",
-  authors: [{ name: "Chinthana Wimalasuriya", url: `${SITE_URL}/` }],
-  creator: "Chinthana Wimalasuriya",
+  description: SITE_DESCRIPTION,
+  applicationName: PERSON_NAME,
+  authors: [{ name: PERSON_NAME, url: `${SITE_URL}/` }],
+  creator: PERSON_NAME,
   keywords: [
-    "Chinthana Wimalasuriya",
+    PERSON_NAME,
     "R&D Software Engineer",
     "Cadence Design Systems",
     "Modus",
     "DFT",
     "ATPG",
     "EDA",
+    "Austin TX",
     "Embedded Linux",
     "ML systems",
     "Southern Illinois University Carbondale",
+    "University of Moratuwa",
+    "Cut+Dry",
+    "Wave Computing",
+    "arXiv:2510.02707",
   ],
   robots: { index: true, follow: true },
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: siteTitle,
-    description: siteDescription,
-    type: "website",
-    siteName: "Chinthana Wimalasuriya",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    type: "profile",
+    url: "/",
+    siteName: PERSON_NAME,
     locale: "en_US",
-    images: [ogImage],
+    firstName: PERSON_GIVEN_NAME,
+    lastName: PERSON_FAMILY_NAME,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
-    images: [ogImage.url],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
   icons: {
     icon: [
@@ -69,72 +77,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode;}>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": `${SITE_URL}/#person`,
-        name: "Chinthana Wimalasuriya",
-        url: `${SITE_URL}/`,
-        email: CONTACT_EMAIL,
-        jobTitle: "R&D Software Engineer",
-        image: `${SITE_URL}/og.png`,
-        description: siteDescription,
-        worksFor: {
-          "@type": "Organization",
-          name: "Cadence Design Systems",
-        },
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: "Austin",
-          addressRegion: "TX",
-          addressCountry: "US",
-        },
-        alumniOf: [
-          {
-            "@type": "CollegeOrUniversity",
-            name: "Southern Illinois University Carbondale",
-          },
-          {
-            "@type": "CollegeOrUniversity",
-            name: "University of Moratuwa",
-          },
-        ],
-        sameAs: [
-          "https://www.linkedin.com/in/chinthanaw/",
-          "https://github.com/chinthana-w",
-        ],
-        knowsAbout: [
-          "Software Engineering",
-          "Systems Engineering",
-          "DFT",
-          "ATPG",
-          "EDA",
-          "VLSI Test",
-          "Linux",
-          "ML Tooling",
-          "React",
-          "TypeScript",
-          "Python",
-          "PyTorch",
-          "CUDA",
-          "Verilog",
-          "FPGA",
-          "AWS",
-        ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: `${SITE_URL}/`,
-        name: "Chinthana Wimalasuriya",
-        description: siteDescription,
-        inLanguage: "en",
-        publisher: { "@id": `${SITE_URL}/#person` },
-      },
-    ],
-  };
+  const jsonLd = buildPersonJsonLd();
 
   return (
     <html lang="en">

@@ -3,20 +3,38 @@ import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
+import { SITE_URL } from "@/lib/site";
+import {
+  OG_IMAGE,
+  PERSON_NAME,
+  buildBlogArticleJsonLd,
+} from "@/lib/seo";
+
+const postTitle = "How I Made My Own Research Group: A Multi-Agent Experiment";
+const postDescription =
+  "A coordinator-first multi-agent orchestration workflow using LangGraph, Codex, Claude, and Gemini for ATPG-heavy research tasks.";
+const postPath = "/blog/how-i-made-my-own-research-group/";
+const postUrl = `${SITE_URL}${postPath}`;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "How I Made My Own Research Group | Chinthana Wimalasuriya",
+    absolute: `${postTitle} | ${PERSON_NAME}`,
   },
-  description:
-    "A coordinator-first multi-agent orchestration workflow using LangGraph, Codex, Claude, and Gemini for ATPG-heavy research tasks.",
-  alternates: { canonical: "/blog/how-i-made-my-own-research-group/" },
+  description: postDescription,
+  authors: [{ name: PERSON_NAME, url: `${SITE_URL}/` }],
+  alternates: { canonical: postPath },
   openGraph: {
-    url: "/blog/how-i-made-my-own-research-group/",
-    title: "How I Made My Own Research Group | Chinthana Wimalasuriya",
-    description:
-      "A coordinator-first multi-agent orchestration workflow using LangGraph, Codex, Claude, and Gemini for ATPG-heavy research tasks.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Chinthana Wimalasuriya" }],
+    type: "article",
+    url: postPath,
+    title: `${postTitle} | ${PERSON_NAME}`,
+    description: postDescription,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${postTitle} | ${PERSON_NAME}`,
+    description: postDescription,
+    images: [OG_IMAGE.url],
   },
 };
 
@@ -57,13 +75,24 @@ function WorkflowDiagram() {
 }
 
 export default function MultiAgentExperimentPostPage() {
+  const articleJsonLd = buildBlogArticleJsonLd({
+    url: postUrl,
+    title: postTitle,
+    description: postDescription,
+    datePublished: "2026-05",
+  });
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <Navbar />
       <main id="content" className="pt-28 pb-20 px-6">
         <article className="max-w-4xl mx-auto">
           <p className="text-xs font-mono text-[#0066cc] uppercase tracking-widest mb-4">
-            May 2026 · Blog
+            May 2026 · Blog · {PERSON_NAME}
           </p>
           <h1 className="text-4xl md:text-5xl font-bold text-[#1d1d1f] mb-6">
             How I Made My Own Research Group: A Multi-Agent Experiment
