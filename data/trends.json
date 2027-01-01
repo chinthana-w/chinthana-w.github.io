@@ -1,6 +1,12 @@
 {
-  "lastUpdated": "December 2026",
+  "lastUpdated": "January 2027",
   "items": [
+    {
+      "title": "Agentic AI in DFT and test, with deterministic checks",
+      "body": "Test teams are starting to hand repetitive DFT, ATPG and data-analysis work to AI agents that turn a stated goal into tool steps, while still relying on deterministic flows so quality escapes don't slip through. I'm following how far that moves past repetitive tasks as models are tuned for semiconductor test.",
+      "sourceLabel": "Semiconductor Engineering, 8 December 2026",
+      "sourceUrl": "https://semiengineering.com/agentic-ai-accelerates-test-and-data-analytics/"
+    },
     {
       "title": "AI-assisted design, checked by EDA tools",
       "body": "General-purpose models can draft RTL, but a change still has to meet function, timing, and power. Synopsys has been writing about post-training models for engineering tasks and then using verification tools as the check on whether a result actually works. The part worth following is that loop, not the model by itself.",
@@ -8,10 +14,10 @@
       "sourceUrl": "https://www.synopsys.com/blogs/chip-design/making-ai-smarter-at-engineering.html"
     },
     {
-      "title": "Open RISC-V cores approaching a Linux baseline",
-      "body": "An open core is only useful to systems software if operating systems can target it. In December 2026 the Barcelona Supercomputing Center presented Sargantana 4.0, an open RISC-V design it describes as one feature short of RVA23, the profile meant to run modern operating systems such as Linux.",
-      "sourceLabel": "Science|Business, 3 December 2026",
-      "sourceUrl": "https://sciencebusiness.net/network-updates/bsc-launches-sargantana-40-latest-evolution-spains-first-open-source-chips"
+      "title": "RISC-V RVA23 becoming visible to Linux",
+      "body": "RVA23 is the baseline distributions such as Ubuntu want RISC-V hardware to meet, but checking for it used to mean querying every mandatory extension. Changes merged for Linux 7.5 report ISA bases such as rva23u64 directly in /proc/cpuinfo.",
+      "sourceLabel": "Phoronix, 25 December 2026",
+      "sourceUrl": "https://www.phoronix.com/news/Linux-7.5-RISC-V"
     },
     {
       "title": "Rust in the kernel, still arriving as infrastructure",
@@ -26,10 +32,10 @@
       "sourceUrl": "https://modal.com/blog/reprogramming-rubin"
     },
     {
-      "title": "Test and debug for chiplets, not just single dies",
-      "body": "Once a design is a stack of chiplets, test has to cover the die before it is bonded and the links afterward. The 2026 VLSI Test Symposium treated that as a current problem, including a keynote on UCIe and a debug-and-test architecture that has to work across the package.",
-      "sourceLabel": "IEEE VLSI Test Symposium 2026",
-      "sourceUrl": "https://www.tttc-vts.org/public_html/new/2026/keynotes/index.html"
+      "title": "Chiplet links that need their own management and recovery",
+      "body": "Once a design is a package of chiplets, the die-to-die link needs its own initialization, management and recovery. UCIe 4.0 adds a fuller management framework with protected sessions, plus memory support and reset control, aimed at disaggregated compute-and-memory packages.",
+      "sourceLabel": "Halbleiter.org, 3 December 2026",
+      "sourceUrl": "https://www.halbleiter.org/en/news/ucie-4-0-chiplet-security-memory-reset/"
     }
   ]
 }
